@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Mario Ayoub Dental Clinic",
+  "description": "High-end website for luxury dental clinic Dr. Mario Ayoub, featuring dark olive green and gold aesthetic, clinical work showcase, interactive booking system, and clinic management portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

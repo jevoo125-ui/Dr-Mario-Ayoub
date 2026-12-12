@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient dental appointment record synchronized to Dr. Mario Ayoub's clinic calendar.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "referenceCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24
+        },
+        "patientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "patientPhone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30
+        },
+        "patientEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "serviceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "serviceNameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "timeSlot": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "preferredDay": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "in-clinic", "in-chair", "completed", "cancelled"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "ar"]
+        },
+        "createdAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "createdAtServer": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "isVip": {
+          "type": "boolean"
+        },
+        "totalCost": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "partial", "paid"]
+        }
+      },
+      "required": [
+        "id",
+        "referenceCode",
+        "patientName",
+        "patientPhone",
+        "serviceId",
+        "serviceName",
+        "serviceNameAr",
+        "date",
+        "timeSlot",
+        "status",
+        "preferredLanguage",
+        "createdAt",
+        "createdAtServer",
+        "totalCost",
+        "paidAmount",
+        "paymentStatus"
+      ]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": {
+        "$ref": "#/entities/Appointment"
+      },
+      "description": "Clinic appointments created by patients or Dr. Mario's team and managed exclusively in Dr. Mario's Clinic Portal."
+    }
+  }
+}

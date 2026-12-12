@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect width="100" height="100" rx="22" fill="#0b140e" />
+  <rect x="3" y="3" width="94" height="94" rx="19" stroke="#d4af37" stroke-opacity="0.35" stroke-width="2" />
+  <defs>
+    <linearGradient id="goldSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae8b4" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#aa8215" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M 28,32 C 22,18 36,12 45,20 C 48,22 52,22 55,20 C 64,12 78,18 72,32 C 68,42 74,62 66,84 C 62,92 56,90 53,74 C 51,68 49,68 47,74 C 44,90 38,92 34,84 C 26,62 32,42 28,32 Z"
+    stroke="url(#goldSheen)"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 36,54 C 37,42 38,36 40,36 C 42,36 45,46 47,52 C 49,46 51,36 53,36 C 54,36 56,44 57,54"
+    stroke="url(#goldSheen)"
+    stroke-width="2.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 58,48 C 58,41 63,38 67,42 C 71,46 70,55 65,55 C 61,55 58,52 58,47 C 58,41 62,37 66,37 L 67,54 C 67,55 69,56 71,55"
+    stroke="url(#goldSheen)"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

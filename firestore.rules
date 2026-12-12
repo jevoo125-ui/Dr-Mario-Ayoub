@@ -1,0 +1,164 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isClinicAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        (
+          request.auth.token.email == 'drmarioayoub@gmail.com' ||
+          request.auth.token.email == 'saqqaratoursllc@gmail.com' ||
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidAppointment(data) {
+      return data.keys().hasAll([
+          'id',
+          'referenceCode',
+          'patientName',
+          'patientPhone',
+          'serviceId',
+          'serviceName',
+          'serviceNameAr',
+          'date',
+          'timeSlot',
+          'status',
+          'preferredLanguage',
+          'createdAt',
+          'createdAtServer',
+          'totalCost',
+          'paidAmount',
+          'paymentStatus'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'referenceCode',
+          'patientName',
+          'patientPhone',
+          'patientEmail',
+          'serviceId',
+          'serviceName',
+          'serviceNameAr',
+          'date',
+          'timeSlot',
+          'preferredDay',
+          'status',
+          'notes',
+          'preferredLanguage',
+          'createdAt',
+          'createdAtServer',
+          'updatedAt',
+          'isVip',
+          'totalCost',
+          'paidAmount',
+          'paymentStatus'
+        ]) &&
+        isValidId(data.id) &&
+        data.referenceCode is string && data.referenceCode.size() >= 4 && data.referenceCode.size() <= 24 &&
+        data.patientName is string && data.patientName.size() >= 2 && data.patientName.size() <= 100 &&
+        data.patientPhone is string && data.patientPhone.size() >= 6 && data.patientPhone.size() <= 30 &&
+        (!('patientEmail' in data) || (data.patientEmail is string && data.patientEmail.size() <= 120)) &&
+        data.serviceId is string && data.serviceId.size() >= 1 && data.serviceId.size() <= 60 &&
+        data.serviceName is string && data.serviceName.size() >= 1 && data.serviceName.size() <= 160 &&
+        data.serviceNameAr is string && data.serviceNameAr.size() >= 1 && data.serviceNameAr.size() <= 160 &&
+        data.date is string && data.date.size() == 10 && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.timeSlot is string && data.timeSlot.size() >= 1 && data.timeSlot.size() <= 60 &&
+        (!('preferredDay' in data) || (data.preferredDay is string && data.preferredDay.size() <= 120)) &&
+        data.status in ['confirmed', 'in-clinic', 'in-chair', 'completed', 'cancelled'] &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        data.preferredLanguage in ['en', 'ar'] &&
+        data.createdAt is string && data.createdAt.size() >= 10 && data.createdAt.size() <= 40 &&
+        data.createdAtServer is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp) &&
+        (!('isVip' in data) || data.isVip is bool) &&
+        data.totalCost is number && data.totalCost >= 0 && data.totalCost <= 1000000 &&
+        data.paidAmount is number && data.paidAmount >= 0 && data.paidAmount <= 1000000 &&
+        data.paymentStatus in ['unpaid', 'partial', 'paid'];
+    }
+
+    // Connection check document (no PII)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Appointments collection:
+    // - Patients can submit a new confirmed booking matching strict field invariants.
+    // - Only verified clinic admin (drmarioayoub@gmail.com) can read, list, update, or delete appointments.
+    match /appointments/{appointmentId} {
+      allow get: if isValidId(appointmentId) && isClinicAdmin();
+      allow list: if isClinicAdmin();
+
+      allow create: if isValidId(appointmentId) &&
+        isValidAppointment(incoming()) &&
+        incoming().id == appointmentId &&
+        incoming().createdAtServer == request.time &&
+        !('updatedAt' in incoming()) &&
+        (
+          isClinicAdmin() ||
+          (
+            incoming().status == 'confirmed' &&
+            incoming().totalCost == 1500 &&
+            incoming().paidAmount == 0 &&
+            incoming().paymentStatus == 'unpaid'
+          )
+        );
+
+      allow update: if isValidId(appointmentId) &&
+        isValidAppointment(incoming()) &&
+        isClinicAdmin() &&
+        incoming().id == existing().id &&
+        incoming().referenceCode == existing().referenceCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().createdAtServer == existing().createdAtServer &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['date', 'timeSlot', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['totalCost', 'paidAmount', 'paymentStatus', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'patientName',
+            'patientPhone',
+            'patientEmail',
+            'serviceId',
+            'serviceName',
+            'serviceNameAr',
+            'date',
+            'timeSlot',
+            'preferredDay',
+            'status',
+            'notes',
+            'preferredLanguage',
+            'isVip',
+            'totalCost',
+            'paidAmount',
+            'paymentStatus',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isValidId(appointmentId) && isClinicAdmin();
+    }
+  }
+}
