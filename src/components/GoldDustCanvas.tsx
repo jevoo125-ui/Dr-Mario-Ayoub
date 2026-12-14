@@ -4,10 +4,8 @@ export const GoldDustCanvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    // Skip continuous canvas animation on mobile viewports & reduced-motion devices for fast phone performance
     if (
       typeof window === 'undefined' ||
-      window.innerWidth < 768 ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       return;
@@ -30,14 +28,14 @@ export const GoldDustCanvas: React.FC = () => {
 
     window.addEventListener('resize', handleResize, { passive: true });
 
-    const particleCount = Math.min(24, Math.floor(width / 55));
+    const particleCount = Math.max(16, Math.min(30, Math.floor(width / 32)));
     const particles = Array.from({ length: particleCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      size: Math.random() * 2 + 0.8,
+      size: Math.random() * 2.1 + 0.9,
       speedX: (Math.random() - 0.5) * 0.35,
       speedY: -Math.random() * 0.45 - 0.15,
-      opacity: Math.random() * 0.45 + 0.15,
+      opacity: Math.random() * 0.45 + 0.2,
       pulseSpeed: Math.random() * 0.03 + 0.008,
       pulseVal: Math.random() * Math.PI,
     }));
@@ -56,7 +54,7 @@ export const GoldDustCanvas: React.FC = () => {
         p.y += p.speedY;
         p.pulseVal += p.pulseSpeed;
 
-        if (p.y < 0) {
+        if (p.y < -10) {
           p.y = height + 10;
           p.x = Math.random() * width;
         }
@@ -64,7 +62,7 @@ export const GoldDustCanvas: React.FC = () => {
         if (p.x > width) p.x = 0;
 
         const currentOpacity = p.opacity * (0.6 + 0.4 * Math.sin(p.pulseVal));
-        ctx.fillStyle = `rgba(232, 200, 110, ${currentOpacity})`;
+        ctx.fillStyle = `rgba(244, 218, 138, ${currentOpacity})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
@@ -82,7 +80,7 @@ export const GoldDustCanvas: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="hidden md:block pointer-events-none fixed inset-0 z-0 opacity-60"
+      className="block pointer-events-none fixed inset-0 z-[1] opacity-75"
       aria-hidden="true"
     />
   );

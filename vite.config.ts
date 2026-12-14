@@ -25,8 +25,9 @@ function emitVersionJsonPlugin(): Plugin {
   };
 }
 
-export default defineConfig(() => {
+export default defineConfig(({ command }) => {
   return {
+    base: command === 'build' ? '/Dr-Mario-Ayoub/' : '/',
     plugins: [react(), tailwindcss(), emitVersionJsonPlugin()],
     define: {
       __APP_VERSION__: JSON.stringify(BUILD_VERSION),

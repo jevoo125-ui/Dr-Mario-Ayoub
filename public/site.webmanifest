@@ -2,15 +2,15 @@
   "name": "عيادة د. ماريو أيوب لطب وجراحة الأسنان",
   "short_name": "د. ماريو أيوب",
   "description": "عيادة د. ماريو أيوب لطب وجراحة وتجميل الأسنان وزراعة الأسنان بالبيطاش، العجمي، الإسكندرية.",
-  "start_url": "/",
+  "start_url": ".",
   "display": "browser",
-  "background_color": "#0b140e",
-  "theme_color": "#0b140e",
+  "background_color": "#163623",
+  "theme_color": "#163623",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

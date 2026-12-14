@@ -14,7 +14,6 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { DrMarioSpotlight } from './components/DrMarioSpotlight';
 import { LocationContact } from './components/LocationContact';
-import { ClinicalPhilosophy } from './components/ClinicalPhilosophy';
 import { ServicesSection } from './components/ServicesSection';
 import { BeforeAfterSlider } from './components/BeforeAfterSlider';
 import { SmileConsultationQuiz } from './components/SmileConsultationQuiz';
@@ -69,7 +68,7 @@ export default function App() {
       if (checking || document.visibilityState === 'hidden') return;
       checking = true;
       try {
-        const res = await fetch(`/version.json?t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`${import.meta.env.BASE_URL}version.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return;
         const data = (await res.json()) as { version?: string };
         const latestVersion = typeof data?.version === 'string' ? data.version.trim() : '';
@@ -240,34 +239,11 @@ export default function App() {
           }
         }
 
-        unsub = onAuthStateChanged(firebaseAuth, async (user) => {
+        unsub = onAuthStateChanged(firebaseAuth, (user) => {
           const verifiedEmail =
             user && user.emailVerified && user.email ? user.email.toLowerCase() : null;
           setFirebaseUserEmail(verifiedEmail);
           setFirebaseAuthReady(true);
-
-          const isAuthorized =
-            verifiedEmail === 'drmarioayoub@gmail.com' ||
-            verifiedEmail === 'saqqaratoursllc@gmail.com';
-
-          if (user && isAuthorized) {
-            try {
-              const idToken = await user.getIdToken();
-              const res = await fetch('/api/team-auth/google-login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ idToken }),
-              });
-              const data = await res.json();
-              if (!cancelled && res.ok && data?.ok && data?.token) {
-                setTeamToken(data.token);
-                setCurrentTeamEmail(data.email || verifiedEmail);
-                setIsTeamAuthenticated(true);
-              }
-            } catch {
-              // User can sign in manually via login modal
-            }
-          }
         });
       } catch {
         // Ignore background Firebase init failure on offline clients
@@ -539,7 +515,9 @@ export default function App() {
   }, [teamToken]);
 
   const handleOpenPortalClick = async () => {
-    if (!teamToken) {
+    if (!teamToken || !isTeamAuthenticated || !currentTeamEmail) {
+      setTeamToken(null);
+      setCurrentTeamEmail(null);
       setIsTeamAuthenticated(false);
       setLoginModalOpen(true);
       return;
@@ -548,9 +526,11 @@ export default function App() {
     try {
       const res = await fetch('/api/team-auth/session', {
         headers: { Authorization: `Bearer ${teamToken}` },
+        cache: 'no-store',
       });
       const data = await res.json();
-      if (res.ok && data?.authenticated) {
+      if (res.ok && data?.authenticated && typeof data?.email === 'string' && data.email.trim()) {
+        setCurrentTeamEmail(data.email);
         setIsTeamAuthenticated(true);
         setPortalModalOpen(true);
         return;
@@ -875,7 +855,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className={`min-h-screen w-full max-w-full overflow-x-hidden bg-[#0b140e] text-[#f2f5f2] selection:bg-[#d4af37]/30 selection:text-[#fae8b4] pb-16 lg:pb-0 ${
+        className={`min-h-screen w-full max-w-full overflow-x-hidden bg-[#163623] text-[#f4f7f5] selection:bg-[#d4af37]/30 selection:text-[#fae8b4] pb-16 lg:pb-0 ${
           lang === 'ar' ? 'font-arabic' : 'font-sans'
         }`}
       >
@@ -920,10 +900,7 @@ export default function App() {
             onOpenBooking={() => handleOpenBooking()}
           />
 
-          {/* 3. Clinical Philosophy: The Mario Ayoub Doctrine */}
-          <ClinicalPhilosophy lang={lang} />
-
-          {/* 4. Core Services Bento */}
+          {/* 3. Core Services Bento */}
           <ServicesSection
             lang={lang}
             onSelectService={(service: ServiceItem) => {
@@ -967,10 +944,10 @@ export default function App() {
         />
 
         {/* Mobile Sticky Quick Action Bar */}
-        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0a120c]/95 border-t border-[#d4af37]/25 px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_-8px_20px_rgba(0,0,0,0.8)]">
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#163623]/95 backdrop-blur-md border-t border-[#d4af37]/30 px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_-8px_20px_rgba(0,0,0,0.6)]">
           <a
             href={`tel:${CLINIC_INFO.phone}`}
-            className="flex-1 py-2 px-2.5 rounded-lg bg-[#14261a] border border-[#d4af37]/30 text-[#fae8b4] text-xs font-semibold flex items-center justify-center gap-1.5"
+            className="flex-1 py-2 px-2.5 rounded-lg bg-[#1C432C] border border-[#d4af37]/35 text-[#fae8b4] text-xs font-semibold flex items-center justify-center gap-1.5"
           >
             <PhoneCall className="w-3.5 h-3.5 text-[#d4af37]" />
             <span>{isAr ? 'اتصال' : 'Call'}</span>
@@ -980,17 +957,17 @@ export default function App() {
             href={CLINIC_INFO.whatsappDirect}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 py-2 px-2.5 rounded-lg bg-[#25D366] text-[#0a120c] text-xs font-semibold flex items-center justify-center gap-1.5"
+            className="flex-1 py-2 px-2.5 rounded-lg bg-[#25D366] text-[#09180F] text-xs font-semibold flex items-center justify-center gap-1.5"
           >
-            <MessageSquare className="w-3.5 h-3.5 text-[#0a120c]" />
+            <MessageSquare className="w-3.5 h-3.5 text-[#09180F]" />
             <span>{isAr ? 'واتساب' : 'WhatsApp'}</span>
           </a>
 
           <button
             onClick={() => handleOpenBooking()}
-            className="flex-1 py-2 px-2.5 rounded-lg bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md"
+            className="flex-1 py-2 px-2.5 rounded-lg bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md"
           >
-            <Calendar className="w-3.5 h-3.5 text-[#0a120c]" />
+            <Calendar className="w-3.5 h-3.5 text-[#09180F]" />
             <span>{isAr ? 'حجز' : 'Book'}</span>
           </button>
         </div>

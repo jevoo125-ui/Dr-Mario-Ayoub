@@ -68,6 +68,8 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
   useEffect(() => {
     if (!isOpen) {
       setStep('credentials');
+      setEmail('');
+      setPassword('');
       setChallengeToken(null);
       setVerifiedEmail('');
       setConfirmPassword('');
@@ -387,7 +389,7 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-md bg-[#0d1810] border border-[#d4af37]/45 rounded-3xl p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.9)] overflow-hidden max-h-[92dvh] overflow-y-auto"
+        className="relative w-full max-w-md bg-[#1C432C] border border-[#d4af37]/45 rounded-3xl p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.65)] overflow-hidden max-h-[92dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Subtle Gold Ambient Glow */}
@@ -399,7 +401,7 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full bg-[#14261a] hover:bg-[#1f3b28] text-[#a0b8a5] hover:text-[#fae8b4] transition-colors"
+          className="absolute top-5 right-5 p-2 rounded-full bg-[#163623] hover:bg-[#235236] text-[#dce8df] hover:text-[#fae8b4] transition-colors"
           aria-label="Close login dialog"
         >
           <X className="w-4 h-4" />
@@ -407,7 +409,7 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
 
         {/* Security Shield Lock Icon */}
         <div className="flex flex-col items-center text-center mb-5">
-          <div className="w-14 h-14 rounded-2xl bg-[#162e1d] border border-[#d4af37]/50 flex items-center justify-center text-[#fae8b4] shadow-[0_0_20px_rgba(212,175,55,0.3)] mb-3">
+          <div className="w-14 h-14 rounded-2xl bg-[#163623] border border-[#d4af37]/50 flex items-center justify-center text-[#fae8b4] shadow-[0_0_20px_rgba(212,175,55,0.3)] mb-3">
             {step === 'setup-password' ? (
               <KeyRound className="w-7 h-7 text-[#d4af37]" />
             ) : step === 'credentials' ? (
@@ -496,9 +498,9 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
             </button>
 
             <div className="flex items-center gap-3 text-[11px] text-[#6d8a74]">
-              <div className="h-px flex-1 bg-[#1e3824]" />
+              <div className="h-px flex-1 bg-[#2B6442]" />
               <span>{isAr ? 'أو تعيين كلمة مرور لأول مرة' : 'OR CREATE TEAM PASSWORD'}</span>
-              <div className="h-px flex-1 bg-[#1e3824]" />
+              <div className="h-px flex-1 bg-[#2B6442]" />
             </div>
 
             <form onSubmit={handleClaimPassword} className="space-y-3">
@@ -518,7 +520,7 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
                   placeholder={isAr ? 'أدخل بريد العيادة المعتمد' : 'Enter authorized clinic email'}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-[#122216] border border-[#d4af37]/30 rounded-xl text-sm text-[#f5f8f5] placeholder-[#66826d] focus:outline-none focus:border-[#d4af37]"
+                  className="w-full px-4 py-2.5 bg-[#163623] border border-[#d4af37]/35 rounded-xl text-sm text-[#f5f8f5] placeholder-[#b9ccb9] focus:outline-none focus:border-[#d4af37]"
                 />
               </div>
 
@@ -537,7 +539,7 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full px-4 py-2.5 pr-11 bg-[#122216] border border-[#d4af37]/30 rounded-xl text-sm text-[#f5f8f5] placeholder-[#66826d] focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-4 py-2.5 pr-11 bg-[#163623] border border-[#d4af37]/35 rounded-xl text-sm text-[#f5f8f5] placeholder-[#b9ccb9] focus:outline-none focus:border-[#d4af37]"
                   />
                   <button
                     type="button"
@@ -564,14 +566,14 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
                   placeholder="••••••••"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-[#122216] border border-[#d4af37]/30 rounded-xl text-sm text-[#f5f8f5] placeholder-[#66826d] focus:outline-none focus:border-[#d4af37]"
+                  className="w-full px-4 py-2.5 bg-[#163623] border border-[#d4af37]/35 rounded-xl text-sm text-[#f5f8f5] placeholder-[#b9ccb9] focus:outline-none focus:border-[#d4af37]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 px-4 rounded-xl text-xs uppercase tracking-wider font-semibold text-[#0a120c] bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] hover:from-[#fff0c8] hover:via-[#ebd074] hover:to-[#d4af37] transition-all shadow-[0_4px_16px_rgba(212,175,55,0.25)] flex items-center justify-center gap-2 disabled:opacity-60"
+                className="w-full py-3 px-4 rounded-xl text-xs uppercase tracking-wider font-semibold text-[#09180F] bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] hover:from-[#fff0c8] hover:via-[#ebd074] hover:to-[#d4af37] transition-all shadow-[0_4px_16px_rgba(212,175,55,0.25)] flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 <span>
                   {loading
@@ -582,7 +584,7 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
                     ? 'حفظ كلمة المرور والدخول للوحة'
                     : 'Save Password & Enter Portal'}
                 </span>
-                <ArrowRight className="w-4 h-4 text-[#0a120c]" />
+                <ArrowRight className="w-4 h-4 text-[#09180F]" />
               </button>
             </form>
 
@@ -627,9 +629,9 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
             </button>
 
             <div className="flex items-center gap-3 text-[11px] text-[#6d8a74]">
-              <div className="h-px flex-1 bg-[#1e3824]" />
+              <div className="h-px flex-1 bg-[#2B6442]" />
               <span>{isAr ? 'أو بالبريد وكلمة المرور' : 'OR USE TEAM CREDENTIALS'}</span>
-              <div className="h-px flex-1 bg-[#1e3824]" />
+              <div className="h-px flex-1 bg-[#2B6442]" />
             </div>
 
             <form onSubmit={handleVerifyCredentials} className="space-y-3.5">
@@ -649,7 +651,7 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
                   placeholder={isAr ? 'أدخل البريد الإلكتروني المعتمد' : 'Enter assigned clinic email'}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-[#122216] border border-[#d4af37]/30 rounded-xl text-sm text-[#f5f8f5] placeholder-[#66826d] focus:outline-none focus:border-[#d4af37]"
+                  className="w-full px-4 py-2.5 bg-[#163623] border border-[#d4af37]/35 rounded-xl text-sm text-[#f5f8f5] placeholder-[#b9ccb9] focus:outline-none focus:border-[#d4af37]"
                 />
               </div>
 
@@ -670,7 +672,7 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full px-4 py-2.5 pr-11 bg-[#122216] border border-[#d4af37]/30 rounded-xl text-sm text-[#f5f8f5] placeholder-[#66826d] focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-4 py-2.5 pr-11 bg-[#163623] border border-[#d4af37]/35 rounded-xl text-sm text-[#f5f8f5] placeholder-[#b9ccb9] focus:outline-none focus:border-[#d4af37]"
                   />
                   <button
                     type="button"
@@ -687,7 +689,7 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 px-4 rounded-xl text-xs uppercase tracking-wider font-semibold text-[#0a120c] bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] hover:from-[#fff0c8] hover:via-[#ebd074] hover:to-[#d4af37] transition-all shadow-[0_4px_16px_rgba(212,175,55,0.25)] flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="w-full py-3 px-4 rounded-xl text-xs uppercase tracking-wider font-semibold text-[#09180F] bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] hover:from-[#fff0c8] hover:via-[#ebd074] hover:to-[#d4af37] transition-all shadow-[0_4px_16px_rgba(212,175,55,0.25)] flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   <span>
                     {loading
@@ -698,7 +700,7 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
                       ? 'تسجيل الدخول للوحة العيادة'
                       : 'Sign In to Clinic Portal'}
                   </span>
-                  <ArrowRight className="w-4 h-4 text-[#0a120c]" />
+                  <ArrowRight className="w-4 h-4 text-[#09180F]" />
                 </button>
               </div>
             </form>
@@ -760,7 +762,7 @@ export const ClinicPortalLoginModal: React.FC<ClinicPortalLoginModalProps> = ({
                 : 'Select your authorized clinic Google account to unlock the calendar.'}
             </p>
 
-            <div className="flex items-center justify-start pt-2 border-t border-[#1a3320]">
+            <div className="flex items-center justify-start pt-2 border-t border-[#2B6442]">
               <button
                 type="button"
                 onClick={() => {

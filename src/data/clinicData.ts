@@ -1,5 +1,33 @@
 import { DaySchedule, ServiceItem, ClinicalCase, Appointment } from '../types';
 
+const EVENING_HALF_HOUR_SLOTS = [
+  '05:00 PM',
+  '05:30 PM',
+  '06:00 PM',
+  '06:30 PM',
+  '07:00 PM',
+  '07:30 PM',
+  '08:00 PM',
+  '08:30 PM',
+  '09:00 PM',
+  '09:30 PM',
+];
+
+const AFTERNOON_HALF_HOUR_SLOTS = [
+  '02:00 PM',
+  '02:30 PM',
+  '03:00 PM',
+  '03:30 PM',
+  '04:00 PM',
+  '04:30 PM',
+  '05:00 PM',
+  '05:30 PM',
+  '06:00 PM',
+  '06:30 PM',
+  '07:00 PM',
+  '07:30 PM',
+];
+
 export const WEEKLY_SCHEDULE: DaySchedule[] = [
   {
     dayIndex: 6, // Saturday
@@ -7,7 +35,7 @@ export const WEEKLY_SCHEDULE: DaySchedule[] = [
     dayAr: 'السبت',
     hoursEn: '5:00 PM – 10:00 PM',
     hoursAr: 'من 5 م لـ 10 مساءً',
-    slots: ['05:00 PM', '05:45 PM', '06:30 PM', '07:15 PM', '08:00 PM', '08:45 PM', '09:30 PM'],
+    slots: EVENING_HALF_HOUR_SLOTS,
     isClosed: false,
   },
   {
@@ -16,7 +44,7 @@ export const WEEKLY_SCHEDULE: DaySchedule[] = [
     dayAr: 'الأحد',
     hoursEn: '2:00 PM – 8:00 PM',
     hoursAr: 'من 2 م لـ 8 مساءً',
-    slots: ['02:00 PM', '02:45 PM', '03:30 PM', '04:15 PM', '05:00 PM', '05:45 PM', '06:30 PM', '07:15 PM'],
+    slots: AFTERNOON_HALF_HOUR_SLOTS,
     isClosed: false,
   },
   {
@@ -25,7 +53,7 @@ export const WEEKLY_SCHEDULE: DaySchedule[] = [
     dayAr: 'الإثنين',
     hoursEn: '5:00 PM – 10:00 PM',
     hoursAr: 'من 5 م لـ 10 مساءً',
-    slots: ['05:00 PM', '05:45 PM', '06:30 PM', '07:15 PM', '08:00 PM', '08:45 PM', '09:30 PM'],
+    slots: EVENING_HALF_HOUR_SLOTS,
     isClosed: false,
   },
   {
@@ -34,7 +62,7 @@ export const WEEKLY_SCHEDULE: DaySchedule[] = [
     dayAr: 'الثلاثاء',
     hoursEn: '5:00 PM – 10:00 PM',
     hoursAr: 'من 5 م لـ 10 مساءً',
-    slots: ['05:00 PM', '05:45 PM', '06:30 PM', '07:15 PM', '08:00 PM', '08:45 PM', '09:30 PM'],
+    slots: EVENING_HALF_HOUR_SLOTS,
     isClosed: false,
   },
   {
@@ -43,7 +71,7 @@ export const WEEKLY_SCHEDULE: DaySchedule[] = [
     dayAr: 'الأربعاء',
     hoursEn: '2:00 PM – 8:00 PM',
     hoursAr: 'من 2 م لـ 8 مساءً',
-    slots: ['02:00 PM', '02:45 PM', '03:30 PM', '04:15 PM', '05:00 PM', '05:45 PM', '06:30 PM', '07:15 PM'],
+    slots: AFTERNOON_HALF_HOUR_SLOTS,
     isClosed: false,
   },
   {
@@ -52,7 +80,7 @@ export const WEEKLY_SCHEDULE: DaySchedule[] = [
     dayAr: 'الخميس',
     hoursEn: '2:00 PM – 8:00 PM',
     hoursAr: 'من 2 م لـ 8 مساءً',
-    slots: ['02:00 PM', '02:45 PM', '03:30 PM', '04:15 PM', '05:00 PM', '05:45 PM', '06:30 PM', '07:15 PM'],
+    slots: AFTERNOON_HALF_HOUR_SLOTS,
     isClosed: false,
   },
   {
@@ -84,9 +112,9 @@ export const CLINIC_INFO = {
   cityAr: 'الإسكندرية، مصر',
   workingHours: 'Sat, Mon, Tue: 5:00 PM – 10:00 PM | Sun, Wed, Thu: 2:00 PM – 8:00 PM | Fri: Closed',
   workingHoursAr: 'السبت، الإثنين، الثلاثاء: من 5 إلى 10 مساءً | الأحد، الأربعاء، الخميس: من 2 إلى 8 مساءً | الجمعة: إجازة',
-  doctorPhoto: '/assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.51_PM_8d47d97a.jpeg',
-  clinicBannerPhoto: '/assets/aistudio/WhatsApp_Image_2026-11-05_at_5.25.22_PM_66af319c.jpeg',
-  schedulePhoto: '/assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.51_PM__2__52d4020e.jpeg',
+  doctorPhoto: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-12-14_at_1.29.59_PM__1__fd596e95.jpeg`,
+  clinicBannerPhoto: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-11-05_at_5.25.22_PM_66af319c.jpeg`,
+  schedulePhoto: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.51_PM__2__52d4020e.jpeg`,
   experienceYears: 10,
   completedCases: '1,000+',
   satisfactionRate: '99.6%',
@@ -269,7 +297,7 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     category: 'implants',
     categoryLabel: 'Dental Implants',
     categoryLabelAr: 'زراعة الأسنان',
-    fullCaseImageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.51_PM__3__d1674134.jpeg',
+    fullCaseImageUrl: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.51_PM__3__d1674134.jpeg`,
     summary: 'Patient presented with an edentulous gap in the upper aesthetic zone causing functional distress and smile inhibition. Replaced seamlessly with a computer-guided titanium implant fixture and monolithic aesthetic zirconia crown.',
     summaryAr: 'علاج فقدان سن أمامي علوي كان يؤثر على مظهر الابتسامة وثقة المريض ومضغ الطعام. تم الغرس الدقيق لزرعة تيتانيوم حيوية بالدليل الجراحي الرقمي مع تاج زيركون متطابق تماماً مع الأسنان المجاورة.',
     teethCount: '1 Missing Tooth Gap (Upper Maxillary Arch)',
@@ -312,7 +340,7 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     category: 'veneers',
     categoryLabel: 'Zirconia & E-max',
     categoryLabelAr: 'تيجان زيركون وإيماكس',
-    fullCaseImageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.52_PM_4d58315f.jpeg',
+    fullCaseImageUrl: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.52_PM_4d58315f.jpeg`,
     summary: 'Patient presented with wide anterior spacing (diastema) across upper and lower incisors with chromatic enamel discoloration. Harmonized into a closed, natural smile arch.',
     summaryAr: 'فراغات واسعة ومتفرقة بين الأسنان الأمامية العلوية والسفلية مع اصفرار وتفاوت في الحواف. تم إغلاق جميع الفراغات ونحت ابتسامة متناسقة وجذابة بدون تقويم طويل الأمد.',
     teethCount: 'Anterior Aesthetic Maxillary & Mandibular Zone',
@@ -355,7 +383,7 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     category: 'reconstruction',
     categoryLabel: 'Full Reconstruction',
     categoryLabelAr: 'إعادة تأهيل شاملة',
-    fullCaseImageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.52_PM__1__8b0a3b72.jpeg',
+    fullCaseImageUrl: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.52_PM__1__8b0a3b72.jpeg`,
     summary: 'Patient suffered severe anterior trauma and coronal destruction with multiple fractured incisors, dark staining, and loss of smile support. Restored with an aesthetic zirconia bridge.',
     summaryAr: 'تآكل وكسور بالغة في القواطع الأمامية مع تسوسات عميقة وانهيار تام في حواف الأسنان. تم علاج الجذور وتثبيت جسر زيركون ألماني تجميلي متين يعيد الابتسامة لعمر الشباب.',
     teethCount: 'Upper Anterior Segment (6 Maxillary Units)',
@@ -398,7 +426,7 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     category: 'prosthetics',
     categoryLabel: 'Removable Prosthetics',
     categoryLabelAr: 'تركيبة متحركة مرنة',
-    fullCaseImageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.52_PM__2__b77cccb6.jpeg',
+    fullCaseImageUrl: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.52_PM__2__b77cccb6.jpeg`,
     summary: 'Patient presented with complete maxillary edentulism leading to sunken lips, speech difficulty, and loss of mastication. Fully rehabilitated with an ultra-lightweight flexible denture.',
     summaryAr: 'فقدان كامل لأسنان الفك العلوي أدى إلى هبوط الشفة العليا وتغير ملامح الوجه وصعوبة شديدة في مضغ الطعام والكلام. تم تصميم تركيبة متحركة مرنة وخفيفة بدون أسلاك معدنية ظاهرة.',
     teethCount: 'Full Maxillary Arch (Upper Jaw Rehabilitation)',
@@ -441,7 +469,7 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     category: 'veneers',
     categoryLabel: 'Teeth Whitening',
     categoryLabelAr: 'تبييض الأسنان بالليزر',
-    fullCaseImageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.52_PM__3__f834c0b0.jpeg',
+    fullCaseImageUrl: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.52_PM__3__f834c0b0.jpeg`,
     summary: 'Patient presented with stubborn yellowish discoloration and enamel chromogenic staining. Treated with medical-grade laser gel for an immediate 8-shade brightening.',
     summaryAr: 'تراكم التصبغات والاصفرار الداكن في طبقة المينا الناتج عن المشروبات والتدخين. تم التفتيح الفوري خلال جلسة واحدة بالليزر البارد وحماية اللثة لتحقيق بياض ناصع طبيعي.',
     teethCount: 'Full Visible Smile Arch (Upper & Lower 20 Teeth)',
@@ -484,7 +512,7 @@ export const CLINICAL_CASES: ClinicalCase[] = [
     category: 'scaling',
     categoryLabel: 'Scaling & Hygiene',
     categoryLabelAr: 'تنظيف وتلميع اللثة',
-    fullCaseImageUrl: '/assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.52_PM__4__40d974ca.jpeg',
+    fullCaseImageUrl: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.52_PM__4__40d974ca.jpeg`,
     summary: 'Heavy calcified tartar bridges on lower and upper anterior teeth causing severe gingival inflammation and bleeding. Thoroughly cleared and polished in one gentle visit.',
     summaryAr: 'تراكم طبقات جيرية صلبة وداكنة على أسطح الأسنان الأمامية العلوية والسفلية مسببة احمرار ونزيف والتهاب باللثة. تم إزالتها بالموجات الصوتية وإعادة اللثة لحالتها الصحية الوردية.',
     teethCount: 'Full Mouth 28 Teeth Prophylaxis',

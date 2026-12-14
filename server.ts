@@ -908,26 +908,26 @@ async function startServer() {
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
     app.use(
-      '/assets',
+      ['/Dr-Mario-Ayoub/assets', '/assets'],
       express.static(path.join(distDir, 'assets'), {
         maxAge: '7d',
         immutable: true,
       })
     );
-    app.get('/version.json', (_req, res) => {
+    app.get(['/Dr-Mario-Ayoub/version.json', '/version.json'], (_req, res) => {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
       res.sendFile(path.join(distDir, 'version.json'));
     });
-    app.use(
-      express.static(distDir, {
-        maxAge: 0,
-        setHeaders: (res, filePath) => {
-          if (filePath.endsWith('index.html') || filePath.endsWith('version.json')) {
-            res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-          }
-        },
-      })
-    );
+    const staticMiddleware = express.static(distDir, {
+      maxAge: 0,
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('index.html') || filePath.endsWith('version.json')) {
+          res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        }
+      },
+    });
+    app.use('/Dr-Mario-Ayoub', staticMiddleware);
+    app.use(staticMiddleware);
     app.get('*', (_req, res) => {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
       res.sendFile(path.join(distDir, 'index.html'));

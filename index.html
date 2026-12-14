@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b140e" />
+    <meta name="theme-color" content="#163623" />
     <title>عيادة د. ماريو أيوب لطب وجراحة الأسنان | العجمي، الإسكندرية</title>
     <meta
       name="description"
@@ -15,7 +15,7 @@
     <link
       rel="preload"
       as="image"
-      href="/assets/aistudio/WhatsApp_Image_2026-11-05_at_7.50.51_PM_8d47d97a.jpeg"
+      href="/assets/aistudio/WhatsApp_Image_2026-12-14_at_1.29.59_PM__1__fd596e95.jpeg"
       fetchpriority="high"
     />
 
@@ -29,7 +29,7 @@
       property="og:description"
       content="تجميل الابتسامة بالفينيرز والزيركون، زراعة الأسنان الموجهة، وتقويم الأسنان بإشراف د. ماريو أيوب في البيطاش، الإسكندرية. احجز استشارتك الآن."
     />
-    <meta property="og:image" content="/assets/aistudio/WhatsApp_Image_2026-11-05_at_5.25.22_PM_66af319c.jpeg" />
+    <meta property="og:image" content="./assets/aistudio/WhatsApp_Image_2026-11-05_at_5.25.22_PM_66af319c.jpeg" />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -38,7 +38,7 @@
       name="twitter:description"
       content="رعاية متكاملة لجميع خدمات الأسنان، الفينيرز، والزراعة بإشراف د. ماريو أيوب في البيطاش، الإسكندرية."
     />
-    <meta name="twitter:image" content="/assets/aistudio/WhatsApp_Image_2026-11-05_at_5.25.22_PM_66af319c.jpeg" />
+    <meta name="twitter:image" content="./assets/aistudio/WhatsApp_Image_2026-11-05_at_5.25.22_PM_66af319c.jpeg" />
 
     <!-- Structured Data (Schema.org Dentist) -->
     <script type="application/ld+json">
@@ -47,7 +47,7 @@
         "@type": "Dentist",
         "name": "عيادة د. ماريو أيوب لطب وجراحة الأسنان | Dr. Mario Ayoub Dental Clinic",
         "description": "عيادة متخصصة في تجميل وتصميم الابتسامة، الفينيرز، التركيبات الثابتة والمتحركة، زراعة الأسنان، وتقويم الأسنان في الإسكندرية.",
-        "image": "/assets/aistudio/WhatsApp_Image_2026-11-05_at_5.25.22_PM_66af319c.jpeg",
+        "image": "./assets/aistudio/WhatsApp_Image_2026-11-05_at_5.25.22_PM_66af319c.jpeg",
         "telephone": "+201118628855",
         "address": {
           "@type": "PostalAddress",
@@ -89,7 +89,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        background: radial-gradient(circle at 50% 42%, #132518 0%, #0b140e 72%);
+        background: radial-gradient(circle at 50% 42%, #1E4930 0%, #163623 72%);
         color: #fae8b4;
         font-family: 'Alexandria', system-ui, -apple-system, sans-serif;
         padding: 24px;
@@ -185,7 +185,7 @@
       />
     </noscript>
   </head>
-  <body class="bg-[#0b140e] text-[#f2f5f2] selection:bg-[#d4af37]/30 selection:text-[#f8ecd1] antialiased">
+  <body class="bg-[#163623] text-[#f4f7f5] selection:bg-[#d4af37]/30 selection:text-[#f8ecd1] antialiased">
     <!-- Instant 0ms Funny Tooth Preloader while JS chunks load -->
     <div id="tooth-preloader" role="status" aria-live="polite">
       <svg width="128" height="128" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -237,5 +237,32 @@
 
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var isRawUnbuilt =
+          !document.querySelector('script[src*="@vite/client"]') &&
+          !!document.querySelector('script[src*="main.tsx"]');
+        var delay = isRawUnbuilt ? 1800 : 12000;
+        window.setTimeout(function () {
+          if (window.__APP_MOUNTED__) return;
+          var pre = document.getElementById('tooth-preloader');
+          if (!pre) return;
+          var msg = document.createElement('div');
+          msg.style.cssText =
+            'margin-top:14px;max-width:360px;padding:12px 14px;border-radius:12px;border:1px solid rgba(212,175,55,0.45);background:rgba(22,54,35,0.95);font-size:12px;line-height:1.6;color:#f5f8f5;';
+          if (isRawUnbuilt) {
+            msg.innerHTML =
+              '<strong style="color:#fae8b4;display:block;margin-bottom:4px;">تنبيه النشر على GitHub Pages</strong>' +
+              'الصفحة تعمل حالياً من الملفات الخام بدون بناء (dist).<br/>' +
+              'من إعدادات GitHub: <b>Settings &larr; Pages &larr; Source</b> اختر <b>GitHub Actions</b> ليتم البناء والتشغيل تلقائياً.';
+          } else {
+            msg.innerHTML =
+              '<strong style="color:#fae8b4;display:block;margin-bottom:6px;">استغرق التحميل وقتاً أطول من المعتاد</strong>' +
+              '<button type="button" onclick="window.location.reload()" style="padding:6px 14px;border-radius:8px;border:none;background:#d4af37;color:#1b2d21;font-weight:700;cursor:pointer;">إعادة المحاولة / Retry</button>';
+          }
+          pre.appendChild(msg);
+        }, delay);
+      })();
+    </script>
   </body>
 </html>

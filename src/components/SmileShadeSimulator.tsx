@@ -92,7 +92,7 @@ export const SmileShadeSimulator: React.FC<SmileShadeSimulatorProps> = ({
   const [finishType, setFinishType] = useState<'glaze' | 'micro' | 'satin'>('micro');
 
   return (
-    <section className="py-16 md:py-28 bg-[#09100a] relative overflow-hidden">
+    <section className="py-16 md:py-28 bg-[#163623] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-12">
           <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#d4af37] font-semibold mb-2">
@@ -123,7 +123,7 @@ export const SmileShadeSimulator: React.FC<SmileShadeSimulatorProps> = ({
                     className={`p-4 rounded-xl text-left transition-all duration-200 border flex items-center justify-between ${
                       isSelected
                         ? 'bg-[#183321] border-[#d4af37] shadow-[0_0_15px_rgba(212,175,55,0.25)]'
-                        : 'bg-[#0f1d13] border-[#d4af37]/15 hover:border-[#d4af37]/40'
+                        : 'bg-[#1C432C] border-[#d4af37]/20 hover:border-[#d4af37]/45'
                     }`}
                   >
                     <div className="flex items-center gap-3.5">
@@ -156,11 +156,11 @@ export const SmileShadeSimulator: React.FC<SmileShadeSimulatorProps> = ({
             </div>
 
             {/* Surface Texture Finish Tabs */}
-            <div className="p-3.5 sm:p-4 rounded-xl bg-[#0f1b13] border border-[#d4af37]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-              <span className="text-[#a0b8a5] font-medium">
+            <div className="p-3.5 sm:p-4 rounded-xl bg-[#1C432C] border border-[#d4af37]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <span className="text-[#dce8df] font-medium">
                 {isAr ? 'مستوى لمعان المينا الخزفية:' : 'Ceramic Surface Micro-Texture:'}
               </span>
-              <div className="flex items-center gap-1.5 p-1 bg-[#14261a] rounded-lg overflow-x-auto scrollbar-none max-w-full">
+              <div className="flex items-center gap-1.5 p-1 bg-[#235236] rounded-lg overflow-x-auto scrollbar-none max-w-full">
                 <button
                   onClick={() => setFinishType('glaze')}
                   className={`px-2.5 sm:px-3 py-1 rounded text-xs whitespace-nowrap shrink-0 transition-colors ${
@@ -197,7 +197,7 @@ export const SmileShadeSimulator: React.FC<SmileShadeSimulatorProps> = ({
 
           {/* Right: Realistic Smile Preview Rendering Card (lg:col-span-5) */}
           <div className="lg:col-span-5">
-            <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-[#132417] to-[#0c160f] border border-[#d4af37]/30 shadow-[0_15px_40px_rgba(0,0,0,0.8)] text-center space-y-6">
+            <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-b from-[#235236] to-[#132F1E] border border-[#d4af37]/30 shadow-[0_15px_40px_rgba(0,0,0,0.45)] text-center space-y-6">
               <div>
                 <span className="text-xs uppercase tracking-widest text-[#d4af37] font-semibold">
                   {isAr ? 'المعاينة السريرية المباشرة' : 'DIGITAL SHADE PREVIEW'}
@@ -208,7 +208,7 @@ export const SmileShadeSimulator: React.FC<SmileShadeSimulatorProps> = ({
               </div>
 
               {/* Rendered Tooth Arch Simulation */}
-              <div className="relative py-8 px-4 rounded-2xl bg-[#09120a] border border-[#1a3320] flex flex-col items-center justify-center">
+              <div className="relative py-8 px-4 rounded-2xl bg-[#163623] border border-[#2B6442] flex flex-col items-center justify-center">
                 <div className="flex items-center justify-center gap-1.5 sm:gap-2">
                   {[1, 2, 3, 4, 5, 6].map((i) => (
                     <div
@@ -236,7 +236,7 @@ export const SmileShadeSimulator: React.FC<SmileShadeSimulatorProps> = ({
               </div>
 
               {/* Doctor recommendation advice */}
-              <div className="p-3.5 rounded-xl bg-[#101f14] border border-[#d4af37]/20 text-xs text-[#cad8cc] text-left">
+              <div className="p-3.5 rounded-xl bg-[#1C432C] border border-[#d4af37]/25 text-xs text-[#dce8df] text-left">
                 <p className="font-semibold text-[#fae8b4] mb-0.5">
                   {isAr ? 'رأي دكتور ماريو في هذه الدرجة:' : "Dr. Mario's Recommendation:"}
                 </p>
@@ -248,9 +248,9 @@ export const SmileShadeSimulator: React.FC<SmileShadeSimulatorProps> = ({
               {/* Action Button */}
               <button
                 onClick={() => onSelectShadeForBooking(selectedShade.name)}
-                className="w-full py-3 px-4 rounded-xl text-xs uppercase tracking-wider font-semibold text-[#0a120c] bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] hover:from-[#fff0c8] hover:via-[#ebd074] hover:to-[#d4af37] transition-all shadow-[0_4px_16px_rgba(212,175,55,0.25)] flex items-center justify-center gap-2"
+                className="w-full py-3 px-4 rounded-xl text-xs uppercase tracking-wider font-semibold text-[#09180F] bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] hover:from-[#fff0c8] hover:via-[#ebd074] hover:to-[#d4af37] transition-all shadow-[0_4px_16px_rgba(212,175,55,0.25)] flex items-center justify-center gap-2"
               >
-                <Eye className="w-4 h-4 text-[#0a120c]" />
+                <Eye className="w-4 h-4 text-[#09180F]" />
                 <span>{isAr ? 'طلب معاينة هذه الدرجة عند الحجز' : 'Request This Shade in Consultation'}</span>
               </button>
             </div>

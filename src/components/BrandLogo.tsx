@@ -1,108 +1,111 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface BrandLogoProps {
   className?: string;
   size?: number;
+  sizeClassName?: string;
   showText?: boolean;
   lang?: 'en' | 'ar';
 }
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = '',
-  size = 40,
+  size = 42,
+  sizeClassName,
   showText = false,
   lang = 'en',
 }) => {
+  const uid = useId().replace(/:/g, '');
+  const gradTooth = `ma-tooth-grad-${uid}`;
+  const gradMonogram = `ma-mono-grad-${uid}`;
+
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
-      {/* Precision Gold Tooth with MA Signature Calligraphy */}
+    <div className={`inline-flex items-center gap-1.5 sm:gap-3 ${className}`}>
+      {/* Transparent Vector Tracing of the Official Gold Tooth + MA Calligraphy Emblem */}
       <div
-        className="relative shrink-0 flex items-center justify-center"
-        style={{ width: size, height: size }}
+        className={`relative shrink-0 inline-flex items-center justify-center ${sizeClassName || ''}`}
+        style={sizeClassName ? undefined : { height: size }}
       >
         <svg
-          viewBox="0 0 100 100"
-          className="w-full h-full text-[#d4af37] drop-shadow-[0_2px_8px_rgba(212,175,55,0.35)]"
+          viewBox="0 0 210 124"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
+          className="h-full w-auto block overflow-visible drop-shadow-[0_2px_8px_rgba(212,175,55,0.28)]"
+          aria-hidden="true"
         >
           <defs>
-            <linearGradient id="goldSheen" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#fae8b4" />
-              <stop offset="50%" stopColor="#d4af37" />
-              <stop offset="100%" stopColor="#aa8215" />
+            <linearGradient id={gradTooth} x1="44" y1="18" x2="162" y2="116" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#c9982c" />
+              <stop offset="28%" stopColor="#fae8b4" />
+              <stop offset="52%" stopColor="#d4af37" />
+              <stop offset="78%" stopColor="#f6df96" />
+              <stop offset="100%" stopColor="#b8891f" />
+            </linearGradient>
+            <linearGradient id={gradMonogram} x1="10" y1="45" x2="198" y2="98" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#c9982c" />
+              <stop offset="22%" stopColor="#fae8b4" />
+              <stop offset="48%" stopColor="#d4af37" />
+              <stop offset="76%" stopColor="#f8e3a0" />
+              <stop offset="100%" stopColor="#bf9024" />
             </linearGradient>
           </defs>
 
-          {/* Tooth Outline matching Dr. Mario's Clinic Emblem */}
+          {/* Left Crown, Gap for Entry Tail, and Twin Root Silhouette */}
           <path
-            d="M 28,32 
-               C 22,18 36,12 45,20 
-               C 48,22 52,22 55,20 
-               C 64,12 78,18 72,32 
-               C 68,42 74,62 66,84 
-               C 62,92 56,90 53,74 
-               C 51,68 49,68 47,74 
-               C 44,90 38,92 34,84 
-               C 26,62 32,42 28,32 Z"
-            stroke="url(#goldSheen)"
+            d="M116 38 C100 39 87 26 73 21 C54 15 41 30 47 52 C49 58 51 63 52 67"
+            stroke={`url(#${gradTooth})`}
+            strokeWidth="4.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M55 76 C58 93 68 115 81 115 C92 115 97 96 106 96 C115 96 119 115 130 115 C137 115 142 108 145 99"
+            stroke={`url(#${gradTooth})`}
+            strokeWidth="4.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* Right Overlapping Crown & Side Wall Contour */}
+          <path
+            d="M104 31 C119 33 128 21 141 21 C158 21 163 38 157 58 C154 67 151 77 149 86"
+            stroke={`url(#${gradTooth})`}
+            strokeWidth="4.1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* Flowing Left Swirl into 3-Stem Calligraphic M + A Monogram & Right Exit Tail */}
+          <path
+            d="M10 80 C22 68 38 72 53 68 C61 65 66 56 70 52 C71 60 69 78 67 88 C71 71 78 52 84 51 C86 58 83 78 81 88 C86 70 95 50 101 49 C103 57 99 77 97 88 C96 93 100 94 104 88 C112 73 123 48 128 45 C131 44 132 48 131 56 C130 68 129 81 129 89 C129 98 137 100 150 96 C164 91 182 97 197 87"
+            stroke={`url(#${gradMonogram})`}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* Delicate Curved Crossbar of 'A' */}
+          <path
+            d="M108 73 C117 70 128 71 136 74"
+            stroke={`url(#${gradMonogram})`}
             strokeWidth="3.2"
             strokeLinecap="round"
-            strokeLinejoin="round"
           />
-
-          {/* Calligraphic 'MA' Monogram in Center */}
-          {/* Letter M */}
-          <path
-            d="M 36,54 
-               C 37,42 38,36 40,36 
-               C 42,36 45,46 47,52 
-               C 49,46 51,36 53,36 
-               C 54,36 56,44 57,54"
-            stroke="url(#goldSheen)"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* Letter A with loop */}
-          <path
-            d="M 58,48 
-               C 58,41 63,38 67,42 
-               C 71,46 70,55 65,55 
-               C 61,55 58,52 58,47 
-               C 58,41 62,37 66,37 
-               L 67,54 
-               C 67,55 69,56 71,55"
-            stroke="url(#goldSheen)"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* Elegant Horizontal Flow Lines */}
-          <path
-            d="M 10,48 C 18,48 20,44 26,44"
-            stroke="url(#goldSheen)"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M 74,44 C 80,44 82,48 90,48"
-            stroke="url(#goldSheen)"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <circle cx="91" cy="48" r="1.5" fill="url(#goldSheen)" />
         </svg>
       </div>
 
       {showText && (
-        <div className="flex flex-col text-left">
-          <span className="font-serif text-lg tracking-wider text-[#fae8b4] font-semibold leading-tight">
+        <div className="flex flex-col text-start">
+          <span
+            className={`${
+              lang === 'ar'
+                ? 'font-arabic leading-[1.4] pt-0.5 tracking-normal'
+                : 'font-serif leading-tight tracking-wider'
+            } text-lg sm:text-xl text-[#fae8b4] font-bold`}
+          >
             {lang === 'ar' ? 'عيادة د. ماريو أيوب' : 'DR. MARIO AYOUB'}
           </span>
-          <span className="text-[10px] tracking-[0.2em] text-[#d4af37]/80 uppercase font-sans">
+          <span className="text-[10px] tracking-[0.2em] text-[#d4af37]/90 uppercase font-sans">
             {lang === 'ar' ? 'رعاية متكاملة لجميع خدمات الأسنان' : 'Luxury Dental Clinic'}
           </span>
         </div>

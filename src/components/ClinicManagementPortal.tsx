@@ -565,19 +565,19 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-[1400px] h-[100dvh] sm:h-[94dvh] max-h-[100dvh] sm:max-h-[94dvh] bg-[#0a130c] sm:border border-[#d4af37]/40 rounded-none sm:rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col"
+        className="relative w-full max-w-[1400px] h-[100dvh] sm:h-[94dvh] max-h-[100dvh] sm:max-h-[94dvh] bg-[#163623] sm:border border-[#d4af37]/40 rounded-none sm:rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ========================================================= */}
         {/* GOOGLE CALENDAR STYLE TOP HEADER BAR (FLEXIBLE PHONE + DESKTOP) */}
         {/* ========================================================= */}
-        <div className="px-2.5 sm:px-5 py-2.5 sm:py-3 bg-[#0e1a11] border-b border-[#1d3524] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 sm:gap-2.5 shrink-0">
+        <div className="px-2.5 sm:px-5 py-2.5 sm:py-3 bg-[#1C432C] border-b border-[#2B6442] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 sm:gap-2.5 shrink-0">
           {/* Row 1 on Mobile / Left Cluster on Desktop */}
           <div className="flex items-center justify-between gap-2 min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
               <button
                 onClick={() => setSidebarOpen((v) => !v)}
-                className="p-2 rounded-lg bg-[#14261a] hover:bg-[#1e3927] text-[#fae8b4] border border-[#d4af37]/20 transition-colors shrink-0"
+                className="p-2 rounded-lg bg-[#235236] hover:bg-[#1e3927] text-[#fae8b4] border border-[#d4af37]/20 transition-colors shrink-0"
                 title={isAr ? 'إظهار/إخفاء القائمة الجانبية' : 'Toggle Calendar Sidebar'}
               >
                 {sidebarOpen ? <PanelLeftClose className="w-4 h-4" /> : <PanelLeftOpen className="w-4 h-4" />}
@@ -603,7 +603,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
             <div className="flex lg:hidden items-center gap-1.5 shrink-0">
               <button
                 onClick={() => openQuickCreate()}
-                className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#d4af37] text-[#0a120c] font-bold shadow-sm"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#d4af37] text-[#09180F] font-bold shadow-sm"
                 title={isAr ? 'حجز جديد' : 'Add Appointment'}
               >
                 <Plus className="w-4 h-4" />
@@ -611,7 +611,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
 
               <button
                 onClick={handleOpenTeamSettings}
-                className="p-2 rounded-lg bg-[#14261a] hover:bg-[#1e3927] border border-[#d4af37]/30 text-[#fae8b4]"
+                className="p-2 rounded-lg bg-[#235236] hover:bg-[#1e3927] border border-[#d4af37]/30 text-[#fae8b4]"
                 title={isAr ? 'صلاحيات الفريق' : 'Team Access'}
               >
                 <KeyRound className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -627,7 +627,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
 
               <button
                 onClick={onClose}
-                className="p-1.5 rounded-lg bg-[#14261a] hover:bg-[#1e3826] text-[#a0b6a3] hover:text-[#fae8b4]"
+                className="p-1.5 rounded-lg bg-[#235236] hover:bg-[#1e3826] text-[#a0b6a3] hover:text-[#fae8b4]"
                 aria-label="Close Portal"
               >
                 <X className="w-5 h-5" />
@@ -642,21 +642,21 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
               <div className="flex items-center gap-1 shrink-0">
                 <button
                   onClick={handleToday}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#14261a] hover:bg-[#1d3825] border border-[#d4af37]/30 text-[11px] sm:text-xs font-semibold text-[#fae8b4] transition-colors"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#235236] hover:bg-[#1d3825] border border-[#d4af37]/30 text-[11px] sm:text-xs font-semibold text-[#fae8b4] transition-colors"
                 >
                   {isAr ? 'اليوم' : 'Today'}
                 </button>
 
                 <button
                   onClick={() => handleNavigate(-1)}
-                  className="p-1.5 rounded-lg bg-[#122216] hover:bg-[#1b3322] text-[#cad8cc] hover:text-[#fae8b4]"
+                  className="p-1.5 rounded-lg bg-[#235236] hover:bg-[#1b3322] text-[#cad8cc] hover:text-[#fae8b4]"
                   aria-label="Previous"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => handleNavigate(1)}
-                  className="p-1.5 rounded-lg bg-[#122216] hover:bg-[#1b3322] text-[#cad8cc] hover:text-[#fae8b4]"
+                  className="p-1.5 rounded-lg bg-[#235236] hover:bg-[#1b3322] text-[#cad8cc] hover:text-[#fae8b4]"
                   aria-label="Next"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -677,12 +677,12 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                   placeholder={isAr ? 'بحث...' : 'Search patient...'}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-8 pr-2.5 py-1.5 bg-[#122216] border border-[#d4af37]/25 rounded-lg text-xs text-[#f5f8f5] placeholder-[#718b76] focus:outline-none focus:border-[#d4af37]"
+                  className="w-full pl-8 pr-2.5 py-1.5 bg-[#235236] border border-[#d4af37]/25 rounded-lg text-xs text-[#f5f8f5] placeholder-[#718b76] focus:outline-none focus:border-[#d4af37]"
                 />
               </div>
 
               {/* Google Calendar View Switcher (Full-width equal buttons on mobile) */}
-              <div className="flex-1 sm:flex-initial grid grid-cols-4 sm:flex items-center bg-[#122216] border border-[#d4af37]/25 rounded-lg p-0.5 text-[11px] sm:text-xs">
+              <div className="flex-1 sm:flex-initial grid grid-cols-4 sm:flex items-center bg-[#235236] border border-[#d4af37]/25 rounded-lg p-0.5 text-[11px] sm:text-xs">
                 {(
                   [
                     { id: 'day', label: isAr ? 'يوم' : 'Day' },
@@ -696,7 +696,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                     onClick={() => setViewMode(tab.id)}
                     className={`px-2 sm:px-2.5 py-1 rounded-md font-medium transition-colors text-center ${
                       viewMode === tab.id
-                        ? 'bg-[#d4af37] text-[#0a120c] font-bold'
+                        ? 'bg-[#d4af37] text-[#09180F] font-bold'
                         : 'text-[#b9cbbd] hover:text-[#fae8b4]'
                     }`}
                   >
@@ -709,7 +709,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
               <div className="hidden lg:flex items-center gap-2 shrink-0">
                 <button
                   onClick={handleOpenTeamSettings}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#14261a] hover:bg-[#1e3927] border border-[#d4af37]/30 text-xs text-[#fae8b4]"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#235236] hover:bg-[#1e3927] border border-[#d4af37]/30 text-xs text-[#fae8b4]"
                   title={isAr ? 'إدارة بريد وكلمة مرور الفريق' : 'Assign Team Email & Password'}
                 >
                   <KeyRound className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -718,7 +718,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
 
                 <button
                   onClick={exportCsv}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#14261a] border border-[#d4af37]/25 text-xs text-[#cad8cd] hover:text-[#fae8b4]"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#235236] border border-[#d4af37]/25 text-xs text-[#cad8cd] hover:text-[#fae8b4]"
                   title="Export CSV"
                 >
                   <FileSpreadsheet className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -735,7 +735,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
 
                 <button
                   onClick={onClose}
-                  className="p-1.5 rounded-lg bg-[#14261a] hover:bg-[#1e3826] text-[#a0b6a3] hover:text-[#fae8b4]"
+                  className="p-1.5 rounded-lg bg-[#235236] hover:bg-[#1e3826] text-[#a0b6a3] hover:text-[#fae8b4]"
                   aria-label="Close Portal"
                 >
                   <X className="w-5 h-5" />
@@ -756,17 +756,17 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
               onClick={() => setSidebarOpen(false)}
             >
               <aside
-                className="w-[285px] max-w-[85vw] h-full bg-[#0c160f] border-r border-[#1b3322] p-4 overflow-y-auto space-y-4 flex flex-col shadow-2xl"
+                className="w-[285px] max-w-[85vw] h-full bg-[#1C432C] border-r border-[#2B6442] p-4 overflow-y-auto space-y-4 flex flex-col shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex items-center justify-between pb-2 border-b border-[#1b3322]">
+                <div className="flex items-center justify-between pb-2 border-b border-[#2B6442]">
                   <span className="text-xs font-semibold text-[#fae8b4] flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                     <span className="truncate max-w-[180px]">{currentTeamEmail || 'Team Verified'}</span>
                   </span>
                   <button
                     onClick={() => setSidebarOpen(false)}
-                    className="p-1.5 rounded-lg bg-[#14261a] text-[#9eb6a3] hover:text-[#fae8b4]"
+                    className="p-1.5 rounded-lg bg-[#235236] text-[#9eb6a3] hover:text-[#fae8b4]"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -777,14 +777,14 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                     setSidebarOpen(false);
                     openQuickCreate();
                   }}
-                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_6px_18px_rgba(212,175,55,0.28)]"
+                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_6px_18px_rgba(212,175,55,0.28)]"
                 >
                   <Plus className="w-4 h-4 stroke-[2.5]" />
                   <span>{isAr ? 'حجز موعد جديد' : 'Create Appointment'}</span>
                 </button>
 
                 {/* Mini Monthly Calendar Picker */}
-                <div className="p-3 rounded-xl bg-[#0f1c13] border border-[#1d3624]">
+                <div className="p-3 rounded-xl bg-[#1C432C] border border-[#1d3624]">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-semibold text-[#fae8b4]">
                       {miniCalMonth.toLocaleDateString(isAr ? 'ar-EG' : 'en-US', {
@@ -836,7 +836,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                           }}
                           className={`relative h-7 w-7 mx-auto rounded-full text-[11px] flex items-center justify-center transition-colors ${
                             isToday
-                              ? 'bg-[#d4af37] text-[#0a120c] font-bold'
+                              ? 'bg-[#d4af37] text-[#09180F] font-bold'
                               : isActive
                               ? 'bg-[#1e3d28] text-[#fae8b4] ring-1 ring-[#d4af37]'
                               : inMonth
@@ -884,7 +884,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                 </div>
 
                 {/* Billing Summary Card */}
-                <div className="p-3 rounded-xl bg-[#0f1d13] border border-[#d4af37]/25 space-y-2 text-xs">
+                <div className="p-3 rounded-xl bg-[#1C432C] border border-[#d4af37]/25 space-y-2 text-xs">
                   <p className="text-[11px] uppercase tracking-wider font-semibold text-[#d4af37]">
                     {isAr ? 'ملخص حسابات المرضى' : 'Financial Overview'}
                   </p>
@@ -908,7 +908,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
 
                 <button
                   onClick={exportCsv}
-                  className="w-full py-2 px-3 rounded-xl bg-[#14261a] border border-[#d4af37]/30 text-xs font-semibold text-[#fae8b4] flex items-center justify-center gap-2"
+                  className="w-full py-2 px-3 rounded-xl bg-[#235236] border border-[#d4af37]/30 text-xs font-semibold text-[#fae8b4] flex items-center justify-center gap-2"
                 >
                   <FileSpreadsheet className="w-4 h-4 text-[#d4af37]" />
                   <span>{isAr ? 'تصدير جدول Excel / CSV' : 'Export CSV Report'}</span>
@@ -919,18 +919,18 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
 
           {/* Left Google Calendar Sidebar (Desktop) */}
           {sidebarOpen && (
-            <aside className="w-64 shrink-0 bg-[#0c160f] border-r border-[#1b3322] p-4 overflow-y-auto space-y-5 hidden md:flex flex-col">
+            <aside className="w-64 shrink-0 bg-[#1C432C] border-r border-[#2B6442] p-4 overflow-y-auto space-y-5 hidden md:flex flex-col">
               {/* + Create Button (Google Calendar style) */}
               <button
                 onClick={() => openQuickCreate()}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_6px_18px_rgba(212,175,55,0.28)] hover:shadow-[0_8px_24px_rgba(212,175,55,0.4)] transition-all"
+                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_6px_18px_rgba(212,175,55,0.28)] hover:shadow-[0_8px_24px_rgba(212,175,55,0.4)] transition-all"
               >
                 <Plus className="w-4 h-4 stroke-[2.5]" />
                 <span>{isAr ? 'حجز موعد جديد' : 'Create Appointment'}</span>
               </button>
 
               {/* Mini Monthly Calendar Picker */}
-              <div className="p-3 rounded-xl bg-[#0f1c13] border border-[#1d3624]">
+              <div className="p-3 rounded-xl bg-[#1C432C] border border-[#1d3624]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-semibold text-[#fae8b4]">
                     {miniCalMonth.toLocaleDateString(isAr ? 'ar-EG' : 'en-US', {
@@ -981,7 +981,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                         }}
                         className={`relative h-7 w-7 mx-auto rounded-full text-[11px] flex items-center justify-center transition-colors ${
                           isToday
-                            ? 'bg-[#d4af37] text-[#0a120c] font-bold'
+                            ? 'bg-[#d4af37] text-[#09180F] font-bold'
                             : isActive
                             ? 'bg-[#1e3d28] text-[#fae8b4] ring-1 ring-[#d4af37]'
                             : inMonth
@@ -1029,7 +1029,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
               </div>
 
               {/* Billing Summary Card */}
-              <div className="p-3 rounded-xl bg-[#0f1d13] border border-[#d4af37]/25 space-y-2 text-xs">
+              <div className="p-3 rounded-xl bg-[#1C432C] border border-[#d4af37]/25 space-y-2 text-xs">
                 <p className="text-[11px] uppercase tracking-wider font-semibold text-[#d4af37]">
                   {isAr ? 'ملخص حسابات المرضى' : 'Financial Overview'}
                 </p>
@@ -1054,9 +1054,9 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
           )}
 
           {/* Main Calendar Canvas */}
-          <div className="flex-1 flex flex-col overflow-hidden bg-[#09110b] min-w-0">
+          <div className="flex-1 flex flex-col overflow-hidden bg-[#163623] min-w-0">
             {/* Mobile Quick Search + Compact KPI Strip */}
-            <div className="xl:hidden px-2.5 sm:px-3 py-2 bg-[#0d1810] border-b border-[#193020] flex items-center justify-between gap-2 text-[11px]">
+            <div className="xl:hidden px-2.5 sm:px-3 py-2 bg-[#1C432C] border-b border-[#193020] flex items-center justify-between gap-2 text-[11px]">
               <div className="relative flex-1 min-w-0">
                 <Search className="w-3.5 h-3.5 text-[#8ba290] absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
@@ -1064,10 +1064,10 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                   placeholder={isAr ? 'بحث بالمريض أو الهاتف...' : 'Search patient/phone...'}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-8 pr-2.5 py-1.5 bg-[#122216] border border-[#d4af37]/25 rounded-lg text-xs text-[#f5f8f5] placeholder-[#718b76] focus:outline-none focus:border-[#d4af37]"
+                  className="w-full pl-8 pr-2.5 py-1.5 bg-[#235236] border border-[#d4af37]/25 rounded-lg text-xs text-[#f5f8f5] placeholder-[#718b76] focus:outline-none focus:border-[#d4af37]"
                 />
               </div>
-              <span className="font-mono text-[#fae8b4] shrink-0 text-[10px] sm:text-[11px] px-2 py-1 rounded bg-[#14261a] border border-[#d4af37]/20">
+              <span className="font-mono text-[#fae8b4] shrink-0 text-[10px] sm:text-[11px] px-2 py-1 rounded bg-[#235236] border border-[#d4af37]/20">
                 {todayCount} {isAr ? 'اليوم' : 'today'} · {totalCollected.toLocaleString()} EGP
               </span>
             </div>
@@ -1078,7 +1078,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
             {viewMode === 'week' && (
               <div className="flex-1 flex flex-col overflow-hidden">
                 {/* Mobile Week Strip + Agenda/Grid Mode Switcher */}
-                <div className="md:hidden bg-[#0d1810] border-b border-[#1d3524] px-2.5 py-2 space-y-2 shrink-0">
+                <div className="md:hidden bg-[#1C432C] border-b border-[#2B6442] px-2.5 py-2 space-y-2 shrink-0">
                   <div className="flex items-center justify-between gap-2">
                     <div className="grid grid-cols-7 gap-1 flex-1">
                       {weekDays.map((d) => {
@@ -1092,10 +1092,10 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                             onClick={() => setActiveDate(d)}
                             className={`py-1 rounded-lg flex flex-col items-center justify-center border transition-colors ${
                               isToday
-                                ? 'bg-[#d4af37] text-[#0a120c] border-[#d4af37] font-bold'
+                                ? 'bg-[#d4af37] text-[#09180F] border-[#d4af37] font-bold'
                                 : isActive
                                 ? 'bg-[#1a3421] text-[#fae8b4] border-[#d4af37]/60'
-                                : 'bg-[#101f14] text-[#c7d8cb] border-[#1b3121]'
+                                : 'bg-[#1C432C] text-[#c7d8cb] border-[#1b3121]'
                             }`}
                           >
                             <span className="text-[9px] uppercase leading-none opacity-80">
@@ -1106,7 +1106,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                               className={`w-1.5 h-1.5 rounded-full mt-0.5 ${
                                 dayCount > 0
                                   ? isToday
-                                    ? 'bg-[#0a120c]'
+                                    ? 'bg-[#09180F]'
                                     : 'bg-[#d4af37]'
                                   : 'bg-transparent'
                               }`}
@@ -1121,7 +1121,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                         onClick={() =>
                           setMobileWeekMode((m) => (m === 'agenda' ? 'grid' : 'agenda'))
                         }
-                        className="px-2 py-1 rounded-md bg-[#14261a] border border-[#d4af37]/30 text-[10px] font-semibold text-[#fae8b4]"
+                        className="px-2 py-1 rounded-md bg-[#235236] border border-[#d4af37]/30 text-[10px] font-semibold text-[#fae8b4]"
                       >
                         {mobileWeekMode === 'agenda'
                           ? isAr
@@ -1156,13 +1156,13 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                           key={ds}
                           className={`rounded-xl border transition-colors overflow-hidden ${
                             isToday
-                              ? 'border-[#d4af37]/60 bg-[#101f14]'
+                              ? 'border-[#d4af37]/60 bg-[#1C432C]'
                               : isActive
-                              ? 'border-[#d4af37]/40 bg-[#0d1910]'
-                              : 'border-[#1a3020] bg-[#0b150e]'
+                              ? 'border-[#d4af37]/40 bg-[#1C432C]'
+                              : 'border-[#1a3020] bg-[#163623]'
                           }`}
                         >
-                          <div className="px-3 py-2 bg-[#0f1d13] border-b border-[#172c1d] flex items-center justify-between gap-2">
+                          <div className="px-3 py-2 bg-[#1C432C] border-b border-[#172c1d] flex items-center justify-between gap-2">
                             <button
                               onClick={() => {
                                 setActiveDate(d);
@@ -1173,7 +1173,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                               <span
                                 className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
                                   isToday
-                                    ? 'bg-[#d4af37] text-[#0a120c]'
+                                    ? 'bg-[#d4af37] text-[#09180F]'
                                     : 'bg-[#172e1d] text-[#fae8b4]'
                                 }`}
                               >
@@ -1268,7 +1268,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                 >
                   <div className="min-w-[680px] sm:min-w-[780px]">
                     {/* Sticky Day Columns Header */}
-                    <div className="grid grid-cols-[62px_repeat(7,minmax(0,1fr))] sm:grid-cols-[76px_repeat(7,minmax(0,1fr))] sticky top-0 z-20 bg-[#0d1810] border-b border-[#1d3524]">
+                    <div className="grid grid-cols-[62px_repeat(7,minmax(0,1fr))] sm:grid-cols-[76px_repeat(7,minmax(0,1fr))] sticky top-0 z-20 bg-[#1C432C] border-b border-[#2B6442]">
                       <div className="p-1.5 sm:p-2 text-[9px] sm:text-[10px] text-[#7e9884] flex items-end justify-center border-r border-[#182e1e]">
                         GMT+2
                       </div>
@@ -1295,7 +1295,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                               <span
                                 className={`w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold ${
                                   isToday
-                                    ? 'bg-[#d4af37] text-[#0a120c]'
+                                    ? 'bg-[#d4af37] text-[#09180F]'
                                     : 'text-[#f5f8f5]'
                                 }`}
                               >
@@ -1346,8 +1346,8 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                                 onClick={() => openQuickCreate(ds, slot.value)}
                                 className={`p-1 border-r border-[#14261a] cursor-pointer transition-colors group relative ${
                                   open
-                                    ? 'bg-[#0a130c] hover:bg-[#132619]'
-                                    : 'bg-[#070c08] hover:bg-[#111b13] opacity-80'
+                                    ? 'bg-[#163623] hover:bg-[#132619]'
+                                    : 'bg-[#0E2417] hover:bg-[#111b13] opacity-80'
                                 }`}
                                 title={
                                   isAr
@@ -1398,7 +1398,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
             {/* ===================================================== */}
             {viewMode === 'day' && (
               <div ref={dayViewScrollRef} className="flex-1 overflow-auto p-2.5 sm:p-5 space-y-1.5">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1b3322]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2B6442]">
                   <div className="min-w-0">
                     <h3 className="font-serif text-base sm:text-lg font-bold text-[#fae8b4] truncate">
                       {activeDate.toLocaleDateString(isAr ? 'ar-EG' : 'en-US', {
@@ -1423,7 +1423,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                   </div>
                   <button
                     onClick={() => openQuickCreate(toDateStr(activeDate), activeDate.getDay() === 0 || activeDate.getDay() === 3 || activeDate.getDay() === 4 ? '02:00 PM' : '05:00 PM')}
-                    className="px-3 py-1.5 rounded-lg bg-[#d4af37] text-[#0a120c] text-xs font-bold flex items-center gap-1.5 shrink-0"
+                    className="px-3 py-1.5 rounded-lg bg-[#d4af37] text-[#09180F] text-xs font-bold flex items-center gap-1.5 shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>{isAr ? 'إضافة موعد' : 'Add Slot'}</span>
@@ -1445,9 +1445,9 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                       className={`flex items-stretch gap-2 sm:gap-3 rounded-xl border p-1.5 sm:p-2 transition-colors ${
                         open
                           ? isHalfHour
-                            ? 'bg-[#0c170f] border-[#182d1e]'
-                            : 'bg-[#0e1a11] border-[#1d3524]'
-                          : 'bg-[#090f0a] border-[#132016] opacity-75'
+                            ? 'bg-[#1c3022] border-[#182d1e]'
+                            : 'bg-[#1C432C] border-[#2B6442]'
+                          : 'bg-[#0E2417] border-[#132016] opacity-75'
                       }`}
                     >
                       <div
@@ -1523,7 +1523,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
             {/* ===================================================== */}
             {viewMode === 'month' && (
               <div className="flex-1 flex flex-col overflow-hidden">
-                <div className="grid grid-cols-7 bg-[#0d1810] border-b border-[#1d3524] text-center text-[10px] sm:text-[11px] uppercase tracking-wider text-[#9eb6a3] py-2 shrink-0">
+                <div className="grid grid-cols-7 bg-[#1C432C] border-b border-[#2B6442] text-center text-[10px] sm:text-[11px] uppercase tracking-wider text-[#9eb6a3] py-2 shrink-0">
                   {['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => (
                     <div key={d}>
                       <span className="sm:hidden">{d.slice(0, 2)}</span>
@@ -1550,12 +1550,12 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                         }}
                         className={`min-h-[54px] sm:min-h-[100px] p-1 sm:p-1.5 border-r border-b border-[#15281b] cursor-pointer transition-colors hover:bg-[#112116] ${
                           isSelected ? 'ring-1 ring-inset ring-[#d4af37]/70 bg-[#122417]' : ''
-                        } ${inMonth ? 'bg-[#0a130c]' : 'bg-[#070d08] opacity-55'}`}
+                        } ${inMonth ? 'bg-[#163623]' : 'bg-[#0E2417] opacity-55'}`}
                       >
                         <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-0.5 mb-0.5 sm:mb-1">
                           <span
                             className={`w-6 h-6 rounded-full text-[11px] sm:text-xs font-semibold flex items-center justify-center ${
-                              isToday ? 'bg-[#d4af37] text-[#0a120c] font-bold' : 'text-[#d8e6db]'
+                              isToday ? 'bg-[#d4af37] text-[#09180F] font-bold' : 'text-[#d8e6db]'
                             }`}
                           >
                             {dayDate.getDate()}
@@ -1608,7 +1608,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                 </div>
 
                 {/* Mobile Selected-Day Agenda Drawer beneath Month Grid */}
-                <div className="sm:hidden flex-1 overflow-y-auto border-t border-[#1d3524] bg-[#0b150e] p-3 space-y-2">
+                <div className="sm:hidden flex-1 overflow-y-auto border-t border-[#2B6442] bg-[#163623] p-3 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-serif text-xs font-bold text-[#fae8b4]">
                       {activeDate.toLocaleDateString(isAr ? 'ar-EG' : 'en-US', {
@@ -1619,7 +1619,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                     </span>
                     <button
                       onClick={() => openQuickCreate(toDateStr(activeDate), '05:00 PM')}
-                      className="px-2.5 py-1 rounded-lg bg-[#d4af37] text-[#0a120c] text-[11px] font-bold flex items-center gap-1"
+                      className="px-2.5 py-1 rounded-lg bg-[#d4af37] text-[#09180F] text-[11px] font-bold flex items-center gap-1"
                     >
                       <Plus className="w-3 h-3" />
                       <span>{isAr ? 'حجز بهذا اليوم' : 'Book Day'}</span>
@@ -1687,7 +1687,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                           <div
                             key={apt.id}
                             onClick={() => openEventDetails(apt)}
-                            className="p-3 rounded-xl bg-[#0e1a11] border border-[#1d3524] space-y-2 text-xs"
+                            className="p-3 rounded-xl bg-[#1C432C] border border-[#2B6442] space-y-2 text-xs"
                           >
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0">
@@ -1708,7 +1708,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                                   onChange={(e) =>
                                     onUpdateStatus(apt.id, e.target.value as AppointmentStatus)
                                   }
-                                  className="text-[11px] py-1 px-2 rounded-lg bg-[#14261a] border border-[#d4af37]/30 text-[#fae8b4]"
+                                  className="text-[11px] py-1 px-2 rounded-lg bg-[#235236] border border-[#d4af37]/30 text-[#fae8b4]"
                                 >
                                   <option value="confirmed">{isAr ? 'مؤكد' : 'Confirmed'}</option>
                                   <option value="in-clinic">{isAr ? 'بالاستراحة' : 'In Clinic'}</option>
@@ -1776,9 +1776,9 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                     </div>
 
                     {/* Desktop Table View */}
-                    <div className="hidden md:block border border-[#1d3524] rounded-2xl overflow-x-auto bg-[#0a120b]">
+                    <div className="hidden md:block border border-[#2B6442] rounded-2xl overflow-x-auto bg-[#163623]">
                       <table className="w-full text-left text-xs text-[#cadacd]">
-                        <thead className="bg-[#101e14] border-b border-[#1d3524] text-[11px] uppercase tracking-wider text-[#8fa794]">
+                        <thead className="bg-[#1C432C] border-b border-[#2B6442] text-[11px] uppercase tracking-wider text-[#8fa794]">
                           <tr>
                             <th className="py-3 px-3">{isAr ? 'الكود' : 'Ref'}</th>
                             <th className="py-3 px-3">{isAr ? 'المريض' : 'Patient'}</th>
@@ -1798,7 +1798,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                               <tr
                                 key={apt.id}
                                 onClick={() => openEventDetails(apt)}
-                                className="hover:bg-[#122216]/70 cursor-pointer transition-colors"
+                                className="hover:bg-[#235236]/70 cursor-pointer transition-colors"
                               >
                                 <td className="py-3 px-3 font-mono font-semibold text-[#fae8b4] whitespace-nowrap">
                                   {apt.referenceCode}
@@ -1825,7 +1825,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                                   <select
                                     value={apt.status}
                                     onChange={(e) => onUpdateStatus(apt.id, e.target.value as AppointmentStatus)}
-                                    className="text-xs py-1 px-2 rounded bg-[#14261a] border border-[#d4af37]/30 text-[#fae8b4]"
+                                    className="text-xs py-1 px-2 rounded bg-[#235236] border border-[#d4af37]/30 text-[#fae8b4]"
                                   >
                                     <option value="confirmed">{isAr ? 'مؤكد' : 'Confirmed'}</option>
                                     <option value="in-clinic">{isAr ? 'بالاستراحة' : 'In Clinic'}</option>
@@ -1890,10 +1890,10 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
             onClick={() => setSelectedEvent(null)}
           >
             <div
-              className="bg-[#0e1a11] border border-[#d4af37]/45 rounded-2xl p-4 sm:p-6 max-w-md w-full max-h-[90dvh] overflow-y-auto shadow-2xl space-y-4 text-xs"
+              className="bg-[#1C432C] border border-[#d4af37]/45 rounded-2xl p-4 sm:p-6 max-w-md w-full max-h-[90dvh] overflow-y-auto shadow-2xl space-y-4 text-xs"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-start justify-between gap-3 border-b border-[#1d3524] pb-3">
+              <div className="flex items-start justify-between gap-3 border-b border-[#2B6442] pb-3">
                 <div className="flex-1 space-y-2">
                   <span className="font-mono text-[11px] font-bold text-[#d4af37]">
                     {selectedEvent.referenceCode}
@@ -1907,7 +1907,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                         setEventSavedNotice(false);
                       }}
                       placeholder={isAr ? 'اسم المريض' : 'Patient Name'}
-                      className="px-2.5 py-1.5 bg-[#0b150e] border border-[#d4af37]/30 rounded-lg text-sm font-semibold text-[#f5f8f5] focus:outline-none focus:border-[#d4af37]"
+                      className="px-2.5 py-1.5 bg-[#163623] border border-[#d4af37]/30 rounded-lg text-sm font-semibold text-[#f5f8f5] focus:outline-none focus:border-[#d4af37]"
                     />
                     <input
                       type="text"
@@ -1917,13 +1917,13 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                         setEventSavedNotice(false);
                       }}
                       placeholder={isAr ? 'رقم الهاتف' : 'Phone'}
-                      className="px-2.5 py-1.5 bg-[#0b150e] border border-[#d4af37]/30 rounded-lg text-xs font-mono text-[#d8e8db] focus:outline-none focus:border-[#d4af37]"
+                      className="px-2.5 py-1.5 bg-[#163623] border border-[#d4af37]/30 rounded-lg text-xs font-mono text-[#d8e8db] focus:outline-none focus:border-[#d4af37]"
                     />
                   </div>
                 </div>
                 <button
                   onClick={() => setSelectedEvent(null)}
-                  className="p-1.5 rounded-lg bg-[#14261a] text-[#9eb6a3] hover:text-[#fae8b4]"
+                  className="p-1.5 rounded-lg bg-[#235236] text-[#9eb6a3] hover:text-[#fae8b4]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1940,7 +1940,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                       setEditServiceId(e.target.value);
                       setEventSavedNotice(false);
                     }}
-                    className="w-full px-2.5 py-1.5 bg-[#122216] border border-[#d4af37]/30 rounded-lg text-[#fae8b4] font-medium focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-2.5 py-1.5 bg-[#235236] border border-[#d4af37]/30 rounded-lg text-[#fae8b4] font-medium focus:outline-none focus:border-[#d4af37]"
                   >
                     {CLINICAL_SERVICES.map((serv) => (
                       <option key={serv.id} value={serv.id}>
@@ -1967,13 +1967,13 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                       setEventSavedNotice(false);
                     }}
                     placeholder={isAr ? 'أضف ملاحظات الحالة...' : 'Add case or patient notes...'}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#122216] border border-[#1d3524] focus:border-[#d4af37] text-[#cadacd] focus:outline-none resize-none"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#235236] border border-[#2B6442] focus:border-[#d4af37] text-[#cadacd] focus:outline-none resize-none"
                   />
                 </div>
               </div>
 
               {/* Reschedule Date & Time */}
-              <div className="p-3 rounded-xl bg-[#112015] border border-[#1e3825] space-y-2">
+              <div className="p-3 rounded-xl bg-[#1C432C] border border-[#1e3825] space-y-2">
                 <span className="font-semibold text-[#fae8b4] flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-[#d4af37]" />
                   <span>{isAr ? 'تاريخ ووقت الموعد:' : 'Date & Time Slot:'}</span>
@@ -1986,7 +1986,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                       setRescheduleDate(e.target.value);
                       setEventSavedNotice(false);
                     }}
-                    className="px-2.5 py-1.5 bg-[#0b150e] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] font-mono"
+                    className="px-2.5 py-1.5 bg-[#163623] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] font-mono"
                   />
                   <select
                     value={rescheduleTime}
@@ -1995,7 +1995,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                       setEventSavedNotice(false);
                     }}
                     dir="ltr"
-                    className="px-2.5 py-1.5 bg-[#0b150e] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] font-mono focus:outline-none focus:border-[#d4af37]"
+                    className="px-2.5 py-1.5 bg-[#163623] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] font-mono focus:outline-none focus:border-[#d4af37]"
                   >
                     {!HALF_HOUR_TIME_OPTIONS.some((o) => o.value === rescheduleTime) && rescheduleTime && (
                       <option value={rescheduleTime}>{formatSlotDisplay(rescheduleTime, isAr)}</option>
@@ -2023,7 +2023,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                   className={`w-full py-2 rounded-xl font-bold flex items-center justify-center gap-1.5 transition-colors ${
                     eventSavedNotice
                       ? 'bg-emerald-600 text-white'
-                      : 'bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c]'
+                      : 'bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F]'
                   }`}
                 >
                   <Check className="w-4 h-4" />
@@ -2054,7 +2054,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                         setSelectedEvent({ ...selectedEvent, status: st });
                       }
                     }}
-                    className="w-full px-2.5 py-2 rounded-lg bg-[#14261a] border border-[#d4af37]/30 text-[#fae8b4] font-semibold"
+                    className="w-full px-2.5 py-2 rounded-lg bg-[#235236] border border-[#d4af37]/30 text-[#fae8b4] font-semibold"
                   >
                     <option value="confirmed">{isAr ? 'مؤكد' : 'Confirmed'}</option>
                     <option value="in-clinic">{isAr ? 'بالاستراحة' : 'In Clinic'}</option>
@@ -2084,7 +2084,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
               </div>
 
               {/* Quick Actions */}
-              <div className="flex items-center justify-between pt-2 border-t border-[#1d3524] gap-2">
+              <div className="flex items-center justify-between pt-2 border-t border-[#2B6442] gap-2">
                 <div className="flex items-center gap-2">
                   <a
                     href={`https://wa.me/${selectedEvent.patientPhone.replace(/\D/g, '')}?text=${encodeURIComponent(
@@ -2094,7 +2094,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3 py-2 rounded-lg bg-[#25D366] text-[#0a120c] font-bold flex items-center gap-1.5"
+                    className="px-3 py-2 rounded-lg bg-[#25D366] text-[#09180F] font-bold flex items-center gap-1.5"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>WhatsApp</span>
@@ -2134,7 +2134,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
             onClick={() => setEditingCostApt(null)}
           >
             <div
-              className="bg-[#0f1d13] border border-[#d4af37]/40 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4"
+              className="bg-[#1C432C] border border-[#d4af37]/40 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between pb-2 border-b border-[#1c3823]">
@@ -2169,7 +2169,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                     required
                     value={editTotalCost}
                     onChange={(e) => setEditTotalCost(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-[#122216] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] font-mono focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 bg-[#235236] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] font-mono focus:outline-none focus:border-[#d4af37]"
                   />
                 </div>
 
@@ -2183,7 +2183,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] rounded-lg shadow-sm"
+                    className="px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] rounded-lg shadow-sm"
                   >
                     {isAr ? 'حفظ الحساب' : 'Save Billing'}
                   </button>
@@ -2204,7 +2204,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
             onClick={() => setShowAddModal(false)}
           >
             <div
-              className="bg-[#0f1d13] border border-[#d4af37]/40 rounded-2xl p-4 sm:p-6 max-w-md w-full max-h-[90dvh] overflow-y-auto shadow-2xl space-y-3.5"
+              className="bg-[#1C432C] border border-[#d4af37]/40 rounded-2xl p-4 sm:p-6 max-w-md w-full max-h-[90dvh] overflow-y-auto shadow-2xl space-y-3.5"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between pb-2 border-b border-[#1c3823]">
@@ -2229,7 +2229,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                     required
                     value={newPatientName}
                     onChange={(e) => setNewPatientName(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#122216] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 bg-[#235236] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none focus:border-[#d4af37]"
                   />
                 </div>
 
@@ -2242,7 +2242,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                     required
                     value={newPatientPhone}
                     onChange={(e) => setNewPatientPhone(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#122216] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 bg-[#235236] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none focus:border-[#d4af37]"
                   />
                 </div>
 
@@ -2253,7 +2253,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                   <select
                     value={newServiceId}
                     onChange={(e) => setNewServiceId(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#122216] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#235236] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none"
                   >
                     {CLINICAL_SERVICES.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -2272,7 +2272,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                       type="date"
                       value={newDate}
                       onChange={(e) => setNewDate(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#122216] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none"
+                      className="w-full px-3 py-2 bg-[#235236] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -2283,7 +2283,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                       value={newTimeSlot}
                       onChange={(e) => setNewTimeSlot(e.target.value)}
                       dir="ltr"
-                      className="w-full px-3 py-2 bg-[#122216] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none focus:border-[#d4af37] font-mono"
+                      className="w-full px-3 py-2 bg-[#235236] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none focus:border-[#d4af37] font-mono"
                     >
                       {!HALF_HOUR_TIME_OPTIONS.some((o) => o.value === newTimeSlot) && newTimeSlot && (
                         <option value={newTimeSlot}>{formatSlotDisplay(newTimeSlot, isAr)}</option>
@@ -2307,7 +2307,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                       min="0"
                       value={newTotalCost}
                       onChange={(e) => setNewTotalCost(Number(e.target.value))}
-                      className="w-full px-3 py-2 bg-[#122216] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] font-mono focus:outline-none"
+                      className="w-full px-3 py-2 bg-[#235236] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] font-mono focus:outline-none"
                     />
                   </div>
                   <div>
@@ -2319,7 +2319,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                       min="0"
                       value={newPaidAmount}
                       onChange={(e) => setNewPaidAmount(Number(e.target.value))}
-                      className="w-full px-3 py-2 bg-[#122216] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] font-mono focus:outline-none"
+                      className="w-full px-3 py-2 bg-[#235236] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] font-mono focus:outline-none"
                     />
                   </div>
                 </div>
@@ -2333,7 +2333,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                     value={newNotes}
                     onChange={(e) => setNewNotes(e.target.value)}
                     placeholder={isAr ? 'ملاحظات دكتور ماريو...' : 'Specific notes...'}
-                    className="w-full px-3 py-2 bg-[#122216] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#235236] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none"
                   />
                 </div>
 
@@ -2347,7 +2347,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] rounded-lg shadow-sm"
+                    className="px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] rounded-lg shadow-sm"
                   >
                     {isAr ? 'حفظ وتثبيت' : 'Save to Calendar'}
                   </button>
@@ -2368,7 +2368,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
             onClick={() => setShowTeamSettings(false)}
           >
             <div
-              className="bg-[#0f1d13] border border-[#d4af37]/40 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4 text-xs"
+              className="bg-[#1C432C] border border-[#d4af37]/40 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4 text-xs"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between pb-2 border-b border-[#1c3823]">
@@ -2384,7 +2384,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                 </button>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#122216] border border-[#1d3524] text-[#b9cbbd] leading-relaxed">
+              <div className="p-3 rounded-xl bg-[#235236] border border-[#2B6442] text-[#b9cbbd] leading-relaxed">
                 {isAr
                   ? 'التحقق الثنائي عبر تسجيل الدخول بحساب Google مفعّل ومقيد بالبريد الإلكتروني المعتمد فقط.'
                   : 'Google Sign-In 2-Step Verification is active and restricted strictly to the authorized clinic email.'}
@@ -2401,7 +2401,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                     value={teamEmailsInput}
                     onChange={(e) => setTeamEmailsInput(e.target.value)}
                     placeholder="drmario@clinic.com, reception@clinic.com"
-                    className="w-full px-3 py-2 bg-[#122216] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 bg-[#235236] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none focus:border-[#d4af37]"
                   />
                 </div>
 
@@ -2415,7 +2415,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                     value={teamNewPassword}
                     onChange={(e) => setTeamNewPassword(e.target.value)}
                     placeholder="••••••"
-                    className="w-full px-3 py-2 bg-[#122216] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 bg-[#235236] border border-[#d4af37]/30 rounded-lg text-[#f5f8f5] focus:outline-none focus:border-[#d4af37]"
                   />
                 </div>
 
@@ -2433,7 +2433,7 @@ export const ClinicManagementPortal: React.FC<ClinicManagementPortalProps> = ({
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-1.5 font-semibold uppercase tracking-wider bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] rounded-lg"
+                    className="px-4 py-1.5 font-semibold uppercase tracking-wider bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] rounded-lg"
                   >
                     {isAr ? 'حفظ الإعدادات' : 'Save Access Rules'}
                   </button>
