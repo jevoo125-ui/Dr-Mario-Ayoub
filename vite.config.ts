@@ -1,8 +1,11 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { defineConfig, type Plugin } from 'vite';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const BUILD_VERSION = new Date().toISOString();
 
 function emitVersionJsonPlugin(): Plugin {
@@ -26,8 +29,16 @@ function emitVersionJsonPlugin(): Plugin {
 }
 
 export default defineConfig(({ command }) => {
+  const githubRepoName = process.env.GITHUB_REPOSITORY?.split('/')[1];
+  const base =
+    command === 'build' && process.env.GITHUB_ACTIONS === 'true'
+      ? githubRepoName
+        ? `/${githubRepoName}/`
+        : '/Dr-Mario-Ayoub/'
+      : '/';
+
   return {
-    base: command === 'build' ? '/Dr-Mario-Ayoub/' : '/',
+    base,
     plugins: [react(), tailwindcss(), emitVersionJsonPlugin()],
     define: {
       __APP_VERSION__: JSON.stringify(BUILD_VERSION),
