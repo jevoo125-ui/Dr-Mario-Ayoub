@@ -72,7 +72,7 @@ export const ClinicalPhilosophy: React.FC<ClinicalPhilosophyProps> = ({ lang, em
         {pillars.map((pillar, idx) => (
           <ScrollReveal key={pillar.num} delay={idx * SCROLL_MOTION.stagger} className="min-w-0 flex">
             <div
-              className="w-full min-w-0 p-3 sm:p-6 rounded-xl sm:rounded-2xl bg-[#1C432C] border border-[#d4af37]/25 hover:-translate-y-1 hover:border-[#d4af37]/60 transition-all duration-300 shadow-[0_6px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_14px_34px_rgba(212,175,55,0.2)] flex flex-col justify-between"
+              className="w-full min-w-0 p-3 sm:p-6 rounded-xl sm:rounded-2xl bg-[#1a2d20] border border-[#d4af37]/25 hover:-translate-y-1 hover:border-[#d4af37]/60 transition-all duration-300 shadow-[0_6px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_14px_34px_rgba(212,175,55,0.2)] flex flex-col justify-between"
             >
               <div className="min-w-0">
                 <div className="flex items-center justify-between mb-2 sm:mb-4">
@@ -113,7 +113,7 @@ export const ClinicalPhilosophy: React.FC<ClinicalPhilosophyProps> = ({ lang, em
   }
 
   return (
-    <section id="philosophy" className="py-12 sm:py-20 md:py-28 bg-[#163623] relative overflow-hidden">
+    <section id="philosophy" className="py-12 sm:py-20 md:py-28 bg-[#142319] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {content}
       </div>

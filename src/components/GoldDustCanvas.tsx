@@ -61,8 +61,8 @@ export const GoldDustCanvas: React.FC = () => {
         if (p.x < 0) p.x = width;
         if (p.x > width) p.x = 0;
 
-        const currentOpacity = p.opacity * (0.6 + 0.4 * Math.sin(p.pulseVal));
-        ctx.fillStyle = `rgba(244, 218, 138, ${currentOpacity})`;
+        const currentOpacity = p.opacity * (0.55 + 0.35 * Math.sin(p.pulseVal));
+        ctx.fillStyle = `rgba(197, 155, 39, ${currentOpacity * 0.65})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();

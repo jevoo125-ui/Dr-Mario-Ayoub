@@ -36,11 +36,53 @@ interface ActiveSession {
 const revokedTokens = new Set<string>();
 let cachedSigningKey: Buffer | null = null;
 
+function getFirstEnvSecret(...keys: string[]): string | null {
+  for (const key of keys) {
+    const val = process.env[key]?.trim();
+    if (
+      val &&
+      val !== 'MY_TEAM_PASSWORD' &&
+      val !== 'MY_SESSION_SECRET' &&
+      val !== 'MY_CLINIC_EMAIL'
+    ) {
+      return val;
+    }
+  }
+  return null;
+}
+
+function getTeamPasswordSecret(): string | null {
+  return getFirstEnvSecret(
+    'CLINIC_TEAM_PASSWORD',
+    'CLINIC_PASSWORD',
+    'TEAM_PASSWORD',
+    'ADMIN_PASSWORD',
+    'LOGIN_PASSWORD',
+    'AUTH_PASSWORD',
+    'PORTAL_PASSWORD',
+    'PASSWORD',
+    'Password',
+    'password',
+    'PASS',
+    'Pass',
+    'pass'
+  );
+}
+
 function getSigningKey(): Buffer {
   if (cachedSigningKey) return cachedSigningKey;
-  const envSecret = process.env.SESSION_SECRET?.trim();
-  if (envSecret && envSecret !== 'MY_SESSION_SECRET' && envSecret.length >= 16) {
+  const envSecret = getFirstEnvSecret('SESSION_SECRET');
+  if (envSecret && envSecret.length >= 16) {
     cachedSigningKey = crypto.createHash('sha256').update(envSecret).digest();
+    return cachedSigningKey;
+  }
+  const teamPass = getTeamPasswordSecret();
+  if (teamPass) {
+    const projectId = getFirebaseProjectId() || 'clinic-portal';
+    cachedSigningKey = crypto
+      .createHash('sha256')
+      .update(`clinic-session:${projectId}:${teamPass}`)
+      .digest();
     return cachedSigningKey;
   }
   // In-memory random key fallback (never written to disk)
@@ -125,14 +167,30 @@ const OWNER_ADMIN_EMAIL = 'saqqaratoursllc@gmail.com';
 const DEFAULT_AUTHORIZED_EMAILS = [ASSIGNED_TEAM_EMAIL, OWNER_ADMIN_EMAIL];
 
 function getTeamConfig(): TeamAuthConfig {
-  const envEmailsRaw = process.env.CLINIC_TEAM_EMAILS;
-  const envPassRaw = process.env.CLINIC_TEAM_PASSWORD?.trim();
-  const envHasPassword = Boolean(envPassRaw && envPassRaw !== 'MY_TEAM_PASSWORD');
+  const combinedEnvEmails = [
+    getFirstEnvSecret(
+      'CLINIC_TEAM_EMAIL',
+      'CLINIC_EMAIL',
+      'TEAM_EMAIL',
+      'ADMIN_EMAIL',
+      'LOGIN_EMAIL',
+      'AUTH_EMAIL',
+      'PORTAL_EMAIL',
+      'EMAIL',
+      'Email',
+      'email'
+    ),
+    getFirstEnvSecret('CLINIC_TEAM_EMAILS'),
+  ]
+    .filter(Boolean)
+    .join(',');
+  const envPassRaw = getTeamPasswordSecret();
+  const envHasPassword = Boolean(envPassRaw);
 
   let fileEmails: string[] | null = null;
   let filePasswordHash: string | null = null;
 
-  if (fs.existsSync(CONFIG_PATH)) {
+  if (!combinedEnvEmails && fs.existsSync(CONFIG_PATH)) {
     try {
       const raw = fs.readFileSync(CONFIG_PATH, 'utf-8');
       const parsed = JSON.parse(raw) as Partial<TeamAuthConfig>;
@@ -147,19 +205,23 @@ function getTeamConfig(): TeamAuthConfig {
     }
   }
 
-  const emails = fileEmails
-    ? Array.from(new Set([...fileEmails.filter((e) => e.includes('@')), OWNER_ADMIN_EMAIL]))
-    : envEmailsRaw
+  const parsedEnvEmails = combinedEnvEmails
     ? Array.from(
-        new Set([
-          ...envEmailsRaw
+        new Set(
+          combinedEnvEmails
             .split(',')
             .map((e) => e.trim().toLowerCase())
-            .filter((e) => e.includes('@')),
-          OWNER_ADMIN_EMAIL,
-        ])
+            .filter((e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))
+        )
       )
-    : DEFAULT_AUTHORIZED_EMAILS;
+    : [];
+
+  const emails =
+    parsedEnvEmails.length > 0
+      ? parsedEnvEmails
+      : fileEmails
+      ? Array.from(new Set([...fileEmails.filter((e) => e.includes('@')), OWNER_ADMIN_EMAIL]))
+      : DEFAULT_AUTHORIZED_EMAILS;
 
   const passwordHash = envHasPassword
     ? hashPasswordScrypt(envPassRaw as string)
@@ -206,8 +268,9 @@ function extractToken(req: express.Request): string | null {
 function createSessionToken(email: string): string {
   return signTokenPayload({
     email,
-    exp: Date.now() + 12 * 60 * 60 * 1000,
-    nonce: crypto.randomBytes(12).toString('hex'),
+    iat: Date.now(),
+    exp: Date.now() + 4 * 60 * 60 * 1000,
+    nonce: crypto.randomBytes(16).toString('hex'),
   });
 }
 
@@ -274,94 +337,59 @@ async function startServer() {
   const authRateLimiter = createRateLimiter(25, 15 * 60 * 1000);
   const whatsappRateLimiter = createRateLimiter(8, 10 * 60 * 1000);
 
-  // Check whether team password is configured or ready for first-run setup
+  // Check whether team credentials are configured in server secrets
   app.get('/api/team-auth/status', (_req, res) => {
     const config = getTeamConfig();
-    const envPassRaw = process.env.CLINIC_TEAM_PASSWORD?.trim();
-    const envHasPassword = Boolean(envPassRaw && envPassRaw !== 'MY_TEAM_PASSWORD');
+    const envHasPassword = Boolean(getTeamPasswordSecret());
     const passwordConfigured = envHasPassword || Boolean(config.passwordHash);
     return res.json({
       passwordConfigured,
-      canClaimPassword: !passwordConfigured,
       googleAuthConfigured: Boolean(getFirebaseProjectId()),
     });
   });
 
-  // One-time first-run setup to claim a team password when neither env nor local config exists yet
-  app.post('/api/team-auth/claim-password', authRateLimiter, (req, res) => {
-    const config = getTeamConfig();
-    const envPassRaw = process.env.CLINIC_TEAM_PASSWORD?.trim();
-    const envHasPassword = Boolean(envPassRaw && envPassRaw !== 'MY_TEAM_PASSWORD');
+  // Brute-force lockout tracker per IP + normalized email (max 5 failures / 15 min)
+  const failedLoginTracker = new Map<string, { count: number; lockedUntil: number }>();
+  const MAX_FAILED_ATTEMPTS = 5;
+  const LOCKOUT_WINDOW_MS = 15 * 60 * 1000;
 
-    if (envHasPassword || config.passwordHash) {
-      return res.status(409).json({
-        ok: false,
-        errorEn: 'Team password is already configured. Please sign in with your password or Google.',
-        errorAr: 'تم إعداد كلمة مرور الفريق مسبقاً. يرجى تسجيل الدخول بكلمة المرور أو حساب Google.',
-      });
-    }
-
-    const emailInput =
-      typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
-    const newPassword =
-      typeof req.body?.password === 'string' ? req.body.password.trim() : '';
-
-    if (!emailInput || !config.authorizedEmails.includes(emailInput)) {
-      return res.status(401).json({
-        ok: false,
-        errorEn: 'This email is not assigned to Dr. Mario’s clinic team.',
-        errorAr: 'هذا البريد الإلكتروني غير مسجل ضمن فريق عمل د. ماريو أيوب.',
-      });
-    }
-
-    if (newPassword.length < 6) {
-      return res.status(400).json({
-        ok: false,
-        errorEn: 'Password must be at least 6 characters.',
-        errorAr: 'يجب أن تكون كلمة المرور 6 أحرف على الأقل.',
-      });
-    }
-
-    const saved = saveTeamConfig(config.authorizedEmails, newPassword);
-    const token = createSessionToken(emailInput);
-    return res.json({
-      ok: true,
-      token,
-      email: emailInput,
-      authorizedEmails: saved.authorizedEmails,
-    });
-  });
-
-  // Direct email & password login (verifies against server env or scrypt hash and returns session token)
+  // Direct email & password login (verifies strictly against server Secrets using constant-time checks)
   const handleVerifyCredentials = (req: express.Request, res: express.Response) => {
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
     const emailInput =
       typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
     const passwordInput =
       typeof req.body?.password === 'string' ? req.body.password : '';
+    const lockKey = `${clientIp}:${emailInput}`;
+    const now = Date.now();
+    const attemptState = failedLoginTracker.get(lockKey);
 
-    const config = getTeamConfig();
-
-    if (!emailInput || !config.authorizedEmails.includes(emailInput)) {
-      return res.status(401).json({
+    if (attemptState && attemptState.lockedUntil > now) {
+      const waitSeconds = Math.ceil((attemptState.lockedUntil - now) / 1000);
+      res.setHeader('Retry-After', String(waitSeconds));
+      return res.status(429).json({
         ok: false,
-        errorEn: 'This email is not assigned to Dr. Mario’s clinic team.',
-        errorAr: 'هذا البريد الإلكتروني غير مسجل ضمن فريق عمل د. ماريو أيوب.',
+        errorEn: 'Too many failed login attempts. Please wait 15 minutes and try again.',
+        errorAr: 'محاولات دخول فاشلة متكررة. يرجى الانتظار 15 دقيقة ثم المحاولة مرة أخرى.',
       });
     }
 
-    const envPassRaw = process.env.CLINIC_TEAM_PASSWORD?.trim();
-    const envHasPassword = Boolean(envPassRaw && envPassRaw !== 'MY_TEAM_PASSWORD');
+    const config = getTeamConfig();
+    const envPassRaw = getTeamPasswordSecret();
+    const envHasPassword = Boolean(envPassRaw);
 
     if (!envHasPassword && !config.passwordHash) {
       return res.status(503).json({
         ok: false,
-        needsSetup: true,
-        errorEn: 'No team password is set yet. Create your team password or use Sign in with Google.',
-        errorAr: 'لم يتم تعيين كلمة مرور الفريق بعد. أنشئ كلمة المرور الآن أو استخدم الدخول عبر Google.',
+        needsSecretsConfig: true,
+        errorEn: 'Clinic credentials are not configured in server Secrets yet. Set CLINIC_TEAM_EMAIL and CLINIC_TEAM_PASSWORD in Secrets, or sign in with Google.',
+        errorAr: 'لم يتم ضبط البريد وكلمة المرور في إعدادات الأسرار (Secrets) بعد. أضفهما في Secrets أو سجّل الدخول بحساب Google.',
       });
     }
 
+    const emailAllowed = Boolean(emailInput && config.authorizedEmails.includes(emailInput));
     let passwordMatches = false;
+
     if (envHasPassword && envPassRaw) {
       passwordMatches =
         timingSafeCompareStrings(passwordInput, envPassRaw) ||
@@ -372,13 +400,27 @@ async function startServer() {
         verifyPasswordHash(passwordInput.trim(), config.passwordHash);
     }
 
-    if (!passwordMatches) {
+    if (!emailAllowed || !passwordMatches) {
+      const prevCount =
+        attemptState && attemptState.lockedUntil <= now ? attemptState.count : 0;
+      const nextCount = prevCount + 1;
+      failedLoginTracker.set(lockKey, {
+        count: nextCount,
+        lockedUntil: nextCount >= MAX_FAILED_ATTEMPTS ? now + LOCKOUT_WINDOW_MS : 0,
+      });
+      if (failedLoginTracker.size > 5000) {
+        failedLoginTracker.clear();
+      }
+
+      // Generic message prevents email/account enumeration
       return res.status(401).json({
         ok: false,
-        errorEn: 'Incorrect team password.',
-        errorAr: 'كلمة المرور غير صحيحة.',
+        errorEn: 'Invalid clinic email or password.',
+        errorAr: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
       });
     }
+
+    failedLoginTracker.delete(lockKey);
 
     const token = createSessionToken(emailInput);
     return res.json({
@@ -394,12 +436,18 @@ async function startServer() {
   app.post('/api/team-auth/login', authRateLimiter, handleVerifyCredentials);
   app.post('/api/team-auth/request-code', authRateLimiter, handleVerifyCredentials);
 
-  async function verifyGoogleIdTokenWithFallback(idToken: string): Promise<{ email?: string; email_verified?: boolean }> {
+  async function verifyGoogleIdTokenWithFallback(
+    idToken: string
+  ): Promise<{ email?: string; email_verified?: boolean; signInProvider?: string }> {
     const adminApp = getFirebaseAdminApp();
     if (adminApp) {
       try {
         const decoded = await getAdminAuth(adminApp).verifyIdToken(idToken);
-        return { email: decoded.email, email_verified: decoded.email_verified };
+        return {
+          email: decoded.email,
+          email_verified: decoded.email_verified,
+          signInProvider: decoded.firebase?.sign_in_provider,
+        };
       } catch (adminErr) {
         // Fallback to public Google JWKS verification for environments without ADC credentials
         const parts = idToken.split('.');
@@ -424,6 +472,9 @@ async function startServer() {
       iat?: number;
       email?: string;
       email_verified?: boolean;
+      firebase?: {
+        sign_in_provider?: string;
+      };
     };
     const nowSec = Math.floor(Date.now() / 1000);
     if (
@@ -456,7 +507,11 @@ async function startServer() {
       Buffer.from(sigB64, 'base64url')
     );
     if (!valid) throw new Error('Invalid JWT signature');
-    return { email: payload.email, email_verified: payload.email_verified };
+    return {
+      email: payload.email,
+      email_verified: payload.email_verified,
+      signInProvider: payload.firebase?.sign_in_provider,
+    };
   }
 
   // Step 2 (optional challenge flow): Verify Firebase Google Sign-In ID token
@@ -486,8 +541,9 @@ async function startServer() {
     try {
       const decoded = await verifyGoogleIdTokenWithFallback(idToken);
       const googleEmail = (decoded.email || '').trim().toLowerCase();
+      const isPasswordProvider = decoded.signInProvider === 'password';
 
-      if (!googleEmail || decoded.email_verified !== true) {
+      if (!googleEmail || (decoded.email_verified !== true && !isPasswordProvider)) {
         return res.status(403).json({
           ok: false,
           errorEn: 'Please use a verified Google account.',
@@ -543,8 +599,9 @@ async function startServer() {
     try {
       const decoded = await verifyGoogleIdTokenWithFallback(idToken);
       const googleEmail = (decoded.email || '').trim().toLowerCase();
+      const isPasswordProvider = decoded.signInProvider === 'password';
 
-      if (!googleEmail || decoded.email_verified !== true) {
+      if (!googleEmail || (decoded.email_verified !== true && !isPasswordProvider)) {
         return res.status(403).json({
           ok: false,
           errorEn: 'Please use a verified Google account.',
@@ -583,9 +640,32 @@ async function startServer() {
     }
   });
 
+  async function getAuthenticatedSessionOrFirebase(req: express.Request): Promise<ActiveSession | null> {
+    const syncSession = getAuthenticatedSession(req);
+    if (syncSession) return syncSession;
+    const token = extractToken(req);
+    if (!token || revokedTokens.has(token) || token.split('.').length !== 3) return null;
+    try {
+      const decoded = await verifyGoogleIdTokenWithFallback(token);
+      const email = (decoded.email || '').trim().toLowerCase();
+      const isPasswordProvider = decoded.signInProvider === 'password';
+      const config = getTeamConfig();
+      if (
+        email &&
+        (decoded.email_verified === true || isPasswordProvider) &&
+        (config.authorizedEmails.includes(email) || DEFAULT_AUTHORIZED_EMAILS.includes(email))
+      ) {
+        return { email, expiresAt: Date.now() + 60 * 60 * 1000 };
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
+
   // Check active session & team settings
-  app.get('/api/team-auth/session', (req, res) => {
-    const session = getAuthenticatedSession(req);
+  app.get('/api/team-auth/session', async (req, res) => {
+    const session = await getAuthenticatedSessionOrFirebase(req);
     if (!session) {
       return res.status(401).json({ authenticated: false });
     }
@@ -599,8 +679,8 @@ async function startServer() {
   });
 
   // Assign / update authorized team emails & team password (authenticated team only)
-  app.post('/api/team-auth/update-credentials', (req, res) => {
-    const session = getAuthenticatedSession(req);
+  app.post('/api/team-auth/update-credentials', async (req, res) => {
+    const session = await getAuthenticatedSessionOrFirebase(req);
     if (!session) {
       return res.status(401).json({ ok: false, errorEn: 'Unauthorized' });
     }
@@ -750,8 +830,8 @@ async function startServer() {
     });
   }
 
-  app.get('/api/clinic/appointments', (req, res) => {
-    const session = getAuthenticatedSession(req);
+  app.get('/api/clinic/appointments', async (req, res) => {
+    const session = await getAuthenticatedSessionOrFirebase(req);
     if (!session) {
       return res.status(401).json({ ok: false, errorEn: 'Unauthorized' });
     }
@@ -763,8 +843,8 @@ async function startServer() {
     });
   });
 
-  app.post('/api/clinic/appointments/upsert', (req, res) => {
-    const session = getAuthenticatedSession(req);
+  app.post('/api/clinic/appointments/upsert', async (req, res) => {
+    const session = await getAuthenticatedSessionOrFirebase(req);
     if (!session) {
       return res.status(401).json({ ok: false, errorEn: 'Unauthorized' });
     }
@@ -783,8 +863,8 @@ async function startServer() {
     return res.json({ ok: true, appointment: sanitized });
   });
 
-  app.delete('/api/clinic/appointments/:id', (req, res) => {
-    const session = getAuthenticatedSession(req);
+  app.delete('/api/clinic/appointments/:id', async (req, res) => {
+    const session = await getAuthenticatedSessionOrFirebase(req);
     if (!session) {
       return res.status(401).json({ ok: false, errorEn: 'Unauthorized' });
     }

@@ -5,13 +5,13 @@
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-arabic: "Alexandria", system-ui, sans-serif;
 
-  --color-olive-950: #0E2417;
-  --color-olive-900: #163623;
-  --color-olive-850: #1C432C;
-  --color-olive-800: #235236;
-  --color-olive-700: #2B6442;
-  --color-olive-600: #367A51;
-  --color-olive-500: #469264;
+  --color-olive-950: #101d15;
+  --color-olive-900: #142319;
+  --color-olive-850: #1a2d20;
+  --color-olive-800: #203828;
+  --color-olive-700: #2b4935;
+  --color-olive-600: #365c43;
+  --color-olive-500: #467355;
 
   --color-gold-300: #f4df9b;
   --color-gold-400: #e7c768;
@@ -25,13 +25,13 @@ html {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   overflow-x: hidden;
   max-width: 100%;
-  background-color: #163623;
+  background-color: #ede3d2;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #163623;
-  color: #f4f7f5;
+  background-color: #ede3d2;
+  color: #142319;
   overflow-x: hidden;
   max-width: 100%;
 }
@@ -46,7 +46,7 @@ body {
 
 /* Luxury Gold Foil & Shimmer Effects */
 .gold-text-gradient {
-  background: linear-gradient(135deg, #fae8b4 0%, #d4af37 50%, #c59b27 100%);
+  background: linear-gradient(135deg, #a67c18 0%, #c89d28 50%, #7d5b10 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -64,16 +64,16 @@ body {
 }
 
 .olive-glass {
-  background: rgba(22, 54, 35, 0.85);
+  background: rgba(20, 35, 25, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(212, 175, 55, 0.22);
+  border: 1px solid rgba(212, 175, 55, 0.2);
 }
 
 .olive-glass-card {
-  background: linear-gradient(180deg, rgba(28, 67, 44, 0.92) 0%, rgba(14, 36, 23, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(26, 45, 32, 0.9) 0%, rgba(16, 29, 21, 0.95) 100%);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(212, 175, 55, 0.24);
+  border: 1px solid rgba(212, 175, 55, 0.22);
 }
 
 .olive-glass-card:hover {
@@ -86,15 +86,15 @@ body {
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #0E2417;
+  background: #e4d8c3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2B6442;
+  background: #1a2d20;
   border-radius: 4px;
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  border: 1px solid rgba(212, 175, 55, 0.35);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #d4af37;
+  background: #c59b27;
 }
 
 @keyframes shimmer {
@@ -106,4 +106,27 @@ body {
   background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.15), transparent);
   background-size: 200% 100%;
   animation: shimmer 4s infinite linear;
+}
+
+@keyframes reviewsMarquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.reviews-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: reviewsMarquee 54s linear infinite;
+  will-change: transform;
+}
+
+.reviews-marquee-container:hover .reviews-marquee-track,
+.reviews-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-marquee-track {
+    animation: none;
+  }
 }

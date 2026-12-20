@@ -6,6 +6,7 @@ interface BrandLogoProps {
   sizeClassName?: string;
   showText?: boolean;
   lang?: 'en' | 'ar';
+  textVariant?: 'light' | 'dark';
 }
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
@@ -14,6 +15,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   sizeClassName,
   showText = false,
   lang = 'en',
+  textVariant = 'light',
 }) => {
   const uid = useId().replace(/:/g, '');
   const gradTooth = `ma-tooth-grad-${uid}`;
@@ -101,11 +103,17 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
               lang === 'ar'
                 ? 'font-arabic leading-[1.4] pt-0.5 tracking-normal'
                 : 'font-serif leading-tight tracking-wider'
-            } text-lg sm:text-xl text-[#fae8b4] font-bold`}
+            } text-lg sm:text-xl font-bold ${
+              textVariant === 'dark' ? 'text-[#142319]' : 'text-[#fae8b4]'
+            }`}
           >
-            {lang === 'ar' ? 'عيادة د. ماريو أيوب' : 'DR. MARIO AYOUB'}
+            {lang === 'ar' ? 'عيادة الدكتور ماريو ايوب' : 'DR. MARIO AYOUB CLINIC'}
           </span>
-          <span className="text-[10px] tracking-[0.2em] text-[#d4af37]/90 uppercase font-sans">
+          <span
+            className={`text-[10px] tracking-[0.2em] uppercase font-sans ${
+              textVariant === 'dark' ? 'text-[#937015] font-semibold' : 'text-[#d4af37]/90'
+            }`}
+          >
             {lang === 'ar' ? 'رعاية متكاملة لجميع خدمات الأسنان' : 'Luxury Dental Clinic'}
           </span>
         </div>

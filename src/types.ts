@@ -61,7 +61,7 @@ export interface ClinicalCase {
   id: string;
   title: string;
   titleAr: string;
-  category: 'veneers' | 'implants' | 'alignment' | 'reconstruction' | 'scaling' | 'prosthetics';
+  category: 'veneers' | 'implants' | 'alignment' | 'reconstruction' | 'scaling' | 'prosthetics' | 'whitening' | 'restorative';
   categoryLabel: string;
   categoryLabelAr: string;
   summary: string;
@@ -79,6 +79,26 @@ export interface ClinicalCase {
   beforeImageUrl?: string;
   afterImageUrl?: string;
   fullCaseImageUrl?: string;
+  mouthFocus?: {
+    x: number;
+    y: number;
+  };
+  beforeFocus?: {
+    x: number;
+    y: number;
+    width?: number;
+    height?: number;
+    labelAr: string;
+    labelEn: string;
+  };
+  afterFocus?: {
+    x: number;
+    y: number;
+    width?: number;
+    height?: number;
+    labelAr: string;
+    labelEn: string;
+  };
   clinicalDiagnosis?: string;
   clinicalDiagnosisAr?: string;
   treatmentSteps?: string[];
@@ -93,4 +113,19 @@ export interface ClinicalCase {
     condition: string;
     description: string;
   };
+}
+
+export interface PatientReview {
+  id: string;
+  patientName: string;
+  patientNameAr: string;
+  rating: number;
+  source: 'facebook' | 'whatsapp';
+  sourceLabelEn: string;
+  sourceLabelAr: string;
+  treatmentEn: string;
+  treatmentAr: string;
+  feedbackAr: string;
+  feedbackEn: string;
+  screenshotUrl: string;
 }

@@ -2,8 +2,30 @@ import firebaseConfig from '../../firebase-applet-config.json';
 
 interface CloudflareEnv {
   SESSION_SECRET?: string;
+  CLINIC_TEAM_EMAIL?: string;
   CLINIC_TEAM_EMAILS?: string;
+  CLINIC_EMAIL?: string;
+  TEAM_EMAIL?: string;
+  ADMIN_EMAIL?: string;
+  EMAIL?: string;
+  Email?: string;
+  email?: string;
+  LOGIN_EMAIL?: string;
+  AUTH_EMAIL?: string;
+  PORTAL_EMAIL?: string;
   CLINIC_TEAM_PASSWORD?: string;
+  CLINIC_PASSWORD?: string;
+  TEAM_PASSWORD?: string;
+  ADMIN_PASSWORD?: string;
+  LOGIN_PASSWORD?: string;
+  AUTH_PASSWORD?: string;
+  PORTAL_PASSWORD?: string;
+  PASSWORD?: string;
+  Password?: string;
+  password?: string;
+  PASS?: string;
+  Pass?: string;
+  pass?: string;
   WHATSAPP_CLOUD_TOKEN?: string;
   WHATSAPP_PHONE_NUMBER_ID?: string;
   CALLMEBOT_API_KEY?: string;
@@ -33,6 +55,9 @@ interface FirebaseJwtPayload {
   iat?: number;
   email?: string;
   email_verified?: boolean;
+  firebase?: {
+    sign_in_provider?: string;
+  };
 }
 
 const ASSIGNED_TEAM_EMAIL = 'drmarioayoub@gmail.com';
@@ -94,8 +119,17 @@ function cleanText(value: unknown, maxLen: number): string {
 async function getHmacKey(env: CloudflareEnv): Promise<CryptoKey> {
   let secretBytes: Uint8Array;
   const envSecret = env.SESSION_SECRET?.trim();
+  const teamPass = env.CLINIC_TEAM_PASSWORD?.trim();
+  const hasTeamPass = Boolean(teamPass && teamPass !== 'MY_TEAM_PASSWORD');
   if (envSecret && envSecret !== 'MY_SESSION_SECRET' && envSecret.length >= 16) {
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(envSecret));
+    secretBytes = new Uint8Array(hash);
+  } else if (hasTeamPass && teamPass) {
+    const projectId = firebaseConfig.projectId?.trim() || 'clinic-portal';
+    const hash = await crypto.subtle.digest(
+      'SHA-256',
+      new TextEncoder().encode(`clinic-session:${projectId}:${teamPass}`)
+    );
     secretBytes = new Uint8Array(hash);
   } else {
     if (!runtimeFallbackKey) {
@@ -142,14 +176,65 @@ async function verifyTokenPayload<T>(token: string, env: CloudflareEnv): Promise
   }
 }
 
+function getFirstCfSecret(env: CloudflareEnv, ...keys: (keyof CloudflareEnv)[]): string | null {
+  for (const key of keys) {
+    const val = env[key]?.trim();
+    if (
+      val &&
+      val !== 'MY_TEAM_PASSWORD' &&
+      val !== 'MY_SESSION_SECRET' &&
+      val !== 'MY_CLINIC_EMAIL'
+    ) {
+      return val;
+    }
+  }
+  return null;
+}
+
+function getCfPasswordSecret(env: CloudflareEnv): string | null {
+  return getFirstCfSecret(
+    env,
+    'CLINIC_TEAM_PASSWORD',
+    'CLINIC_PASSWORD',
+    'TEAM_PASSWORD',
+    'ADMIN_PASSWORD',
+    'LOGIN_PASSWORD',
+    'AUTH_PASSWORD',
+    'PORTAL_PASSWORD',
+    'PASSWORD',
+    'Password',
+    'password',
+    'PASS',
+    'Pass',
+    'pass'
+  );
+}
+
 function getAuthorizedEmails(env: CloudflareEnv): string[] {
-  const raw = env.CLINIC_TEAM_EMAILS?.trim();
-  if (!raw) return DEFAULT_AUTHORIZED_EMAILS;
-  const parsed = raw
+  const combined = [
+    getFirstCfSecret(
+      env,
+      'CLINIC_TEAM_EMAIL',
+      'CLINIC_EMAIL',
+      'TEAM_EMAIL',
+      'ADMIN_EMAIL',
+      'LOGIN_EMAIL',
+      'AUTH_EMAIL',
+      'PORTAL_EMAIL',
+      'EMAIL',
+      'Email',
+      'email'
+    ),
+    env.CLINIC_TEAM_EMAILS?.trim(),
+  ]
+    .filter(Boolean)
+    .join(',');
+  if (!combined) return DEFAULT_AUTHORIZED_EMAILS;
+  const parsed = combined
     .split(',')
     .map((e) => e.trim().toLowerCase())
-    .filter((e) => e.includes('@'));
-  return Array.from(new Set([...parsed, OWNER_ADMIN_EMAIL]));
+    .filter((e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
+  return parsed.length > 0 ? Array.from(new Set(parsed)) : DEFAULT_AUTHORIZED_EMAILS;
 }
 
 async function getGoogleJwks(): Promise<Record<string, JsonWebKey>> {
@@ -252,8 +337,8 @@ export async function onRequest(context: PagesContext): Promise<Response> {
   const pathname = url.pathname;
 
   if (request.method === 'GET' && pathname === '/api/team-auth/status') {
-    const expectedPass = env.CLINIC_TEAM_PASSWORD?.trim();
-    const passwordConfigured = Boolean(expectedPass && expectedPass !== 'MY_TEAM_PASSWORD');
+    const expectedPass = getCfPasswordSecret(env);
+    const passwordConfigured = Boolean(expectedPass);
     return jsonResponse({
       passwordConfigured,
       canClaimPassword: false,
@@ -272,40 +357,34 @@ export async function onRequest(context: PagesContext): Promise<Response> {
     const passwordInput = typeof body.password === 'string' ? body.password : '';
     const authorizedEmails = getAuthorizedEmails(env);
 
-    if (!emailInput || !authorizedEmails.includes(emailInput)) {
+    const expectedPass = getCfPasswordSecret(env);
+    if (!expectedPass) {
       return jsonResponse(
         {
           ok: false,
-          errorEn: 'This email is not assigned to Dr. Mario’s clinic team.',
-          errorAr: 'هذا البريد الإلكتروني غير مسجل ضمن فريق عمل د. ماريو أيوب.',
-        },
-        401
-      );
-    }
-
-    const expectedPass = env.CLINIC_TEAM_PASSWORD?.trim();
-    if (!expectedPass || expectedPass === 'MY_TEAM_PASSWORD') {
-      return jsonResponse(
-        {
-          ok: false,
-          needsSetup: false,
-          errorEn: 'Use Sign in with Google or set CLINIC_TEAM_PASSWORD in Cloudflare environment variables.',
-          errorAr: 'استخدم الدخول عبر Google أو قم بضبط CLINIC_TEAM_PASSWORD في إعدادات Cloudflare.',
+          needsSecretsConfig: true,
+          needsFirebaseEmailFallback: true,
+          errorEn: 'Use Sign in with Google or set CLINIC_TEAM_EMAIL & CLINIC_TEAM_PASSWORD in environment secrets.',
+          errorAr: 'استخدم الدخول عبر Google أو قم بضبط CLINIC_TEAM_EMAIL و CLINIC_TEAM_PASSWORD في إعدادات الأسرار.',
         },
         503
       );
     }
 
+    const emailAllowed = Boolean(emailInput && authorizedEmails.includes(emailInput));
     const expectedHash = await sha256Bytes(expectedPass);
     const inputHash = await sha256Bytes(passwordInput);
     const trimmedHash = await sha256Bytes(passwordInput.trim());
 
-    if (!timingSafeEqualBytes(inputHash, expectedHash) && !timingSafeEqualBytes(trimmedHash, expectedHash)) {
+    if (
+      !emailAllowed ||
+      (!timingSafeEqualBytes(inputHash, expectedHash) && !timingSafeEqualBytes(trimmedHash, expectedHash))
+    ) {
       return jsonResponse(
         {
           ok: false,
-          errorEn: 'Incorrect team password.',
-          errorAr: 'كلمة المرور غير صحيحة.',
+          errorEn: 'Invalid clinic email or password.',
+          errorAr: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
         },
         401
       );
@@ -314,8 +393,8 @@ export async function onRequest(context: PagesContext): Promise<Response> {
     const token = await signTokenPayload(
       {
         email: emailInput,
-        exp: Date.now() + 12 * 60 * 60 * 1000,
-        nonce: base64UrlEncode(crypto.getRandomValues(new Uint8Array(12))),
+        exp: Date.now() + 4 * 60 * 60 * 1000,
+        nonce: base64UrlEncode(crypto.getRandomValues(new Uint8Array(16))),
       },
       env
     );
@@ -363,8 +442,9 @@ export async function onRequest(context: PagesContext): Promise<Response> {
     try {
       const decoded = await verifyFirebaseIdToken(idToken);
       const googleEmail = (decoded.email || '').trim().toLowerCase();
+      const isPasswordProvider = decoded.firebase?.sign_in_provider === 'password';
 
-      if (!googleEmail || decoded.email_verified !== true) {
+      if (!googleEmail || (decoded.email_verified !== true && !isPasswordProvider)) {
         return jsonResponse(
           {
             ok: false,
@@ -438,8 +518,9 @@ export async function onRequest(context: PagesContext): Promise<Response> {
     try {
       const decoded = await verifyFirebaseIdToken(idToken);
       const googleEmail = (decoded.email || '').trim().toLowerCase();
+      const isPasswordProvider = decoded.firebase?.sign_in_provider === 'password';
 
-      if (!googleEmail || decoded.email_verified !== true) {
+      if (!googleEmail || (decoded.email_verified !== true && !isPasswordProvider)) {
         return jsonResponse(
           {
             ok: false,
@@ -493,11 +574,35 @@ export async function onRequest(context: PagesContext): Promise<Response> {
     }
   }
 
-  if (request.method === 'GET' && pathname === '/api/team-auth/session') {
-    const token = extractBearerToken(request);
-    if (!token) return jsonResponse({ authenticated: false }, 401);
+  async function verifyBearerSession(token: string | null): Promise<{ email: string; exp: number } | null> {
+    if (!token) return null;
     const payload = await verifyTokenPayload<{ email?: string; exp?: number }>(token, env);
-    if (!payload || !payload.email || !payload.exp || Date.now() > payload.exp) {
+    if (payload && payload.email && payload.exp && Date.now() <= payload.exp) {
+      return { email: payload.email, exp: payload.exp };
+    }
+    if (token.split('.').length === 3) {
+      try {
+        const fb = await verifyFirebaseIdToken(token);
+        const email = (fb.email || '').trim().toLowerCase();
+        const isPasswordProvider = fb.firebase?.sign_in_provider === 'password';
+        const authorizedEmails = getAuthorizedEmails(env);
+        if (
+          email &&
+          (fb.email_verified === true || isPasswordProvider) &&
+          (authorizedEmails.includes(email) || DEFAULT_AUTHORIZED_EMAILS.includes(email))
+        ) {
+          return { email, exp: (fb.exp || Math.floor(Date.now() / 1000) + 3600) * 1000 };
+        }
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  if (request.method === 'GET' && pathname === '/api/team-auth/session') {
+    const payload = await verifyBearerSession(extractBearerToken(request));
+    if (!payload) {
       return jsonResponse({ authenticated: false }, 401);
     }
     return jsonResponse({
@@ -513,10 +618,8 @@ export async function onRequest(context: PagesContext): Promise<Response> {
   }
 
   if (pathname.startsWith('/api/clinic/appointments')) {
-    const token = extractBearerToken(request);
-    if (!token) return jsonResponse({ ok: false, errorEn: 'Unauthorized' }, 401);
-    const payload = await verifyTokenPayload<{ email?: string; exp?: number }>(token, env);
-    if (!payload || !payload.email || !payload.exp || Date.now() > payload.exp) {
+    const payload = await verifyBearerSession(extractBearerToken(request));
+    if (!payload) {
       return jsonResponse({ ok: false, errorEn: 'Unauthorized' }, 401);
     }
     if (request.method === 'GET' && pathname === '/api/clinic/appointments') {

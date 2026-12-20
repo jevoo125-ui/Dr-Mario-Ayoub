@@ -16,20 +16,113 @@ import { DrMarioSpotlight } from './components/DrMarioSpotlight';
 import { LocationContact } from './components/LocationContact';
 import { ServicesSection } from './components/ServicesSection';
 import { BeforeAfterSlider } from './components/BeforeAfterSlider';
-import { SmileConsultationQuiz } from './components/SmileConsultationQuiz';
+import { PatientReviewsSection } from './components/PatientReviewsSection';
 import { Footer } from './components/Footer';
 import { ToothLoader } from './components/ToothLoader';
-import { Calendar, PhoneCall, MessageSquare } from 'lucide-react';
+import { ClinicPortalLoginModal } from './components/ClinicPortalLoginModal';
+import { Calendar, PhoneCall } from 'lucide-react';
 
-// Only code-split heavy modals & admin portal so landing page loads in one fast round-trip
-const BookingModal = lazy(() =>
+const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.141-.203-1.219-1.625-1.219-3.109 0-1.484.766-2.203 1.047-2.516.281-.313.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.109.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.094.188-.219.797-.938 1.016-1.266.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
+  </svg>
+);
+
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  loader: () => Promise<{ default: T }>
+): React.LazyExoticComponent<T> {
+  return lazy(async () => {
+    try {
+      const mod = await loader();
+      try {
+        sessionStorage.removeItem('dr_mario_chunk_retry');
+      } catch {
+        // Ignore storage errors
+      }
+      return mod;
+    } catch (firstErr) {
+      await new Promise((resolve) => window.setTimeout(resolve, 400));
+      try {
+        return await loader();
+      } catch (secondErr) {
+        try {
+          const alreadyRetried = sessionStorage.getItem('dr_mario_chunk_retry') === '1';
+          if (!alreadyRetried) {
+            sessionStorage.setItem('dr_mario_chunk_retry', '1');
+            window.location.reload();
+          }
+        } catch {
+          // Ignore storage errors
+        }
+        throw secondErr || firstErr;
+      }
+    }
+  });
+}
+
+class ModalErrorBoundary extends React.Component<
+  { children: React.ReactNode; onReset?: () => void; lang: Language },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode; onReset?: () => void; lang: Language }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      const isAr = this.props.lang === 'ar';
+      return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+          <div className="w-full max-w-sm rounded-2xl bg-[#1a2d20] border border-[#d4af37]/40 p-6 text-center space-y-4">
+            <p className="text-sm text-[#f5f8f5]">
+              {isAr
+                ? 'تم تحديث الصفحة أو إعادة تشغيل الخادم. أعد المحاولة لفتح النافذة.'
+                : 'A connection refresh is needed to load this window.'}
+            </p>
+            <div className="flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  this.setState({ hasError: false });
+                  this.props.onReset?.();
+                }}
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#142319] border border-[#d4af37]/40 text-[#fae8b4]"
+              >
+                {isAr ? 'إغلاق' : 'Close'}
+              </button>
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c]"
+              >
+                {isAr ? 'تحديث الصفحة' : 'Reload'}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+// Only code-split heavy modals so landing page loads in one fast round-trip
+const BookingModal = lazyWithRetry(() =>
   import('./components/BookingModal').then((m) => ({ default: m.BookingModal }))
 );
-const ClinicManagementPortal = lazy(() =>
+const ClinicManagementPortal = lazyWithRetry(() =>
   import('./components/ClinicManagementPortal').then((m) => ({ default: m.ClinicManagementPortal }))
-);
-const ClinicPortalLoginModal = lazy(() =>
-  import('./components/ClinicPortalLoginModal').then((m) => ({ default: m.ClinicPortalLoginModal }))
 );
 
 export default function App() {
@@ -204,7 +297,11 @@ export default function App() {
       try {
         const [
           { onAuthStateChanged },
-          { firebaseAuth, consumeClinicGoogleRedirect },
+          {
+            firebaseAuth,
+            consumeClinicGoogleRedirect,
+            isAuthorizedClinicEmail,
+          },
         ] = await Promise.all([
           import('firebase/auth'),
           import('./lib/firebaseAuth'),
@@ -214,14 +311,17 @@ export default function App() {
         if (hasPendingGoogleRedirect) {
           const redirectResult = await consumeClinicGoogleRedirect();
           if (!cancelled && redirectResult?.idToken) {
+            let authenticatedViaBackend = false;
             try {
               const res = await fetch('/api/team-auth/google-login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ idToken: redirectResult.idToken }),
               });
-              const data = await res.json();
+              const isJson = (res.headers.get('content-type') || '').includes('application/json');
+              const data = isJson ? await res.json().catch(() => null) : null;
               if (!cancelled && res.ok && data?.ok && data?.token) {
+                authenticatedViaBackend = true;
                 try {
                   localStorage.setItem('dr_mario_admin_device', '1');
                 } catch {
@@ -234,7 +334,20 @@ export default function App() {
                 setPortalModalOpen(true);
               }
             } catch {
-              // Fall back to onAuthStateChanged / manual modal login
+              // Fall back below if static deploy has no /api route
+            }
+
+            if (!authenticatedViaBackend && !cancelled && isAuthorizedClinicEmail(redirectResult.email)) {
+              try {
+                localStorage.setItem('dr_mario_admin_device', '1');
+              } catch {
+                // Ignore storage errors
+              }
+              setTeamToken(redirectResult.idToken);
+              setCurrentTeamEmail(redirectResult.email);
+              setIsTeamAuthenticated(true);
+              setLoginModalOpen(false);
+              setPortalModalOpen(true);
             }
           }
         }
@@ -475,7 +588,7 @@ export default function App() {
     setBookingModalOpen(true);
   };
 
-  // Verify in-memory team session token with backend on token changes
+  // Verify in-memory team session token with backend or active Firebase clinic session on token changes
   useEffect(() => {
     let cancelled = false;
     if (!teamToken) {
@@ -483,31 +596,59 @@ export default function App() {
       return;
     }
 
-    fetch('/api/team-auth/session', {
-      headers: { Authorization: `Bearer ${teamToken}` },
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error('Invalid session');
-        return res.json();
-      })
-      .then((data) => {
-        if (cancelled) return;
-        if (data?.authenticated) {
+    const verifySession = async () => {
+      try {
+        const res = await fetch('/api/team-auth/session', {
+          headers: { Authorization: `Bearer ${teamToken}` },
+        });
+        const isJson = (res.headers.get('content-type') || '').includes('application/json');
+        const data = isJson ? await res.json().catch(() => null) : null;
+
+        if (!cancelled && res.ok && data?.authenticated) {
           setIsTeamAuthenticated(true);
           if (data.email) {
             setCurrentTeamEmail(data.email);
           }
-        } else {
-          throw new Error('Unauthenticated');
+          return;
         }
-      })
-      .catch(() => {
+
+        // Static hosts (404) or expired Firebase ID token while Firebase user is still signed in
+        if (res.status === 404 || res.status === 401 || !data) {
+          const { getActiveClinicFirebaseSession } = await import('./lib/firebaseAuth');
+          const fbSession = await getActiveClinicFirebaseSession();
+          if (!cancelled && fbSession) {
+            setIsTeamAuthenticated(true);
+            setCurrentTeamEmail(fbSession.email);
+            if (fbSession.idToken !== teamToken && res.status === 401) {
+              setTeamToken(fbSession.idToken);
+            }
+            return;
+          }
+        }
+
+        throw new Error('Invalid session');
+      } catch {
+        if (cancelled) return;
+        try {
+          const { getActiveClinicFirebaseSession } = await import('./lib/firebaseAuth');
+          const fbSession = await getActiveClinicFirebaseSession();
+          if (!cancelled && fbSession) {
+            setIsTeamAuthenticated(true);
+            setCurrentTeamEmail(fbSession.email);
+            return;
+          }
+        } catch {
+          // Ignore Firebase fallback errors
+        }
         if (cancelled) return;
         setTeamToken(null);
         setCurrentTeamEmail(null);
         setIsTeamAuthenticated(false);
         setPortalModalOpen(false);
-      });
+      }
+    };
+
+    verifySession();
 
     return () => {
       cancelled = true;
@@ -516,6 +657,19 @@ export default function App() {
 
   const handleOpenPortalClick = async () => {
     if (!teamToken || !isTeamAuthenticated || !currentTeamEmail) {
+      try {
+        const { getActiveClinicFirebaseSession } = await import('./lib/firebaseAuth');
+        const fbSession = await getActiveClinicFirebaseSession();
+        if (fbSession) {
+          setTeamToken(fbSession.idToken);
+          setCurrentTeamEmail(fbSession.email);
+          setIsTeamAuthenticated(true);
+          setPortalModalOpen(true);
+          return;
+        }
+      } catch {
+        // Ignore Firebase check errors
+      }
       setTeamToken(null);
       setCurrentTeamEmail(null);
       setIsTeamAuthenticated(false);
@@ -528,15 +682,39 @@ export default function App() {
         headers: { Authorization: `Bearer ${teamToken}` },
         cache: 'no-store',
       });
-      const data = await res.json();
+      const isJson = (res.headers.get('content-type') || '').includes('application/json');
+      const data = isJson ? await res.json().catch(() => null) : null;
       if (res.ok && data?.authenticated && typeof data?.email === 'string' && data.email.trim()) {
         setCurrentTeamEmail(data.email);
         setIsTeamAuthenticated(true);
         setPortalModalOpen(true);
         return;
       }
+      if (res.status === 404 || res.status === 401 || !data) {
+        const { getActiveClinicFirebaseSession } = await import('./lib/firebaseAuth');
+        const fbSession = await getActiveClinicFirebaseSession();
+        if (fbSession) {
+          setTeamToken(fbSession.idToken);
+          setCurrentTeamEmail(fbSession.email);
+          setIsTeamAuthenticated(true);
+          setPortalModalOpen(true);
+          return;
+        }
+      }
     } catch {
-      // Fall through to login modal
+      try {
+        const { getActiveClinicFirebaseSession } = await import('./lib/firebaseAuth');
+        const fbSession = await getActiveClinicFirebaseSession();
+        if (fbSession) {
+          setTeamToken(fbSession.idToken);
+          setCurrentTeamEmail(fbSession.email);
+          setIsTeamAuthenticated(true);
+          setPortalModalOpen(true);
+          return;
+        }
+      } catch {
+        // Fall through to login modal
+      }
     }
 
     setTeamToken(null);
@@ -855,7 +1033,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className={`min-h-screen w-full max-w-full overflow-x-hidden bg-[#163623] text-[#f4f7f5] selection:bg-[#d4af37]/30 selection:text-[#fae8b4] pb-16 lg:pb-0 ${
+        className={`min-h-screen w-full max-w-full overflow-x-hidden bg-[#ede3d2] text-[#142319] selection:bg-[#d4af37]/25 selection:text-[#142319] pb-16 lg:pb-0 ${
           lang === 'ar' ? 'font-arabic' : 'font-sans'
         }`}
       >
@@ -900,15 +1078,7 @@ export default function App() {
             onOpenBooking={() => handleOpenBooking()}
           />
 
-          {/* 3. Core Services Bento */}
-          <ServicesSection
-            lang={lang}
-            onSelectService={(service: ServiceItem) => {
-              handleOpenBooking(service.id, `Selected service: ${service.title}`);
-            }}
-          />
-
-          {/* 5. Patients Before/After Clinical Cases */}
+          {/* 3. Patients Before/After Clinical Cases */}
           <BeforeAfterSlider
             lang={lang}
             onBookCase={(caseItem: ClinicalCase) => {
@@ -919,6 +1089,8 @@ export default function App() {
                 scaling: 'scaling-polishing',
                 prosthetics: 'prosthetics',
                 alignment: 'clear-aligners',
+                whitening: 'laser-whitening',
+                restorative: 'disease-treatment',
               };
               handleOpenBooking(
                 serviceMapping[caseItem.category] || 'hollywood-veneers',
@@ -927,11 +1099,14 @@ export default function App() {
             }}
           />
 
-          {/* Virtual Interactive Smile Consultation Assessment */}
-          <SmileConsultationQuiz
+          {/* 4. Automated Patient Reviews & Feedback Carousel */}
+          <PatientReviewsSection lang={lang} />
+
+          {/* 5. Core Services Bento (Last Section) */}
+          <ServicesSection
             lang={lang}
-            onBookRecommended={(serviceId, notes) => {
-              handleOpenBooking(serviceId, notes);
+            onSelectService={(service: ServiceItem) => {
+              handleOpenBooking(service.id, `Selected service: ${service.title}`);
             }}
           />
         </main>
@@ -944,10 +1119,10 @@ export default function App() {
         />
 
         {/* Mobile Sticky Quick Action Bar */}
-        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#163623]/95 backdrop-blur-md border-t border-[#d4af37]/30 px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_-8px_20px_rgba(0,0,0,0.6)]">
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#ede3d2]/95 backdrop-blur-md border-t border-[#d4af37]/40 px-4 py-2.5 flex items-center justify-between gap-2 shadow-[0_-6px_22px_rgba(20,35,25,0.12)]">
           <a
             href={`tel:${CLINIC_INFO.phone}`}
-            className="flex-1 py-2 px-2.5 rounded-lg bg-[#1C432C] border border-[#d4af37]/35 text-[#fae8b4] text-xs font-semibold flex items-center justify-center gap-1.5"
+            className="flex-1 py-2 px-2.5 rounded-lg bg-[#142319] hover:bg-[#1a2d20] border border-[#d4af37]/45 text-[#fae8b4] text-xs font-semibold flex items-center justify-center gap-1.5"
           >
             <PhoneCall className="w-3.5 h-3.5 text-[#d4af37]" />
             <span>{isAr ? 'اتصال' : 'Call'}</span>
@@ -957,68 +1132,70 @@ export default function App() {
             href={CLINIC_INFO.whatsappDirect}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 py-2 px-2.5 rounded-lg bg-[#25D366] text-[#09180F] text-xs font-semibold flex items-center justify-center gap-1.5"
+            className="flex-1 py-2 px-2.5 rounded-lg bg-[#25D366] text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm"
           >
-            <MessageSquare className="w-3.5 h-3.5 text-[#09180F]" />
+            <WhatsAppIcon className="w-3.5 h-3.5 text-white" />
             <span>{isAr ? 'واتساب' : 'WhatsApp'}</span>
           </a>
 
           <button
             onClick={() => handleOpenBooking()}
-            className="flex-1 py-2 px-2.5 rounded-lg bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md"
+            className="flex-1 py-2 px-2.5 rounded-lg bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md"
           >
-            <Calendar className="w-3.5 h-3.5 text-[#09180F]" />
+            <Calendar className="w-3.5 h-3.5 text-[#0a120c]" />
             <span>{isAr ? 'حجز' : 'Book'}</span>
           </button>
         </div>
 
         {/* Seamless Multi-Step Booking Modal */}
         {bookingModalOpen && (
-          <Suspense fallback={<ToothLoader lang={lang} />}>
-            <BookingModal
-              isOpen={bookingModalOpen}
-              onClose={() => setBookingModalOpen(false)}
-              lang={lang}
-              preSelectedServiceId={preSelectedServiceId}
-              initialNotes={bookingNotes}
-              onBookingConfirmed={handleBookingConfirmed}
-            />
-          </Suspense>
+          <ModalErrorBoundary lang={lang} onReset={() => setBookingModalOpen(false)}>
+            <Suspense fallback={<ToothLoader lang={lang} />}>
+              <BookingModal
+                isOpen={bookingModalOpen}
+                onClose={() => setBookingModalOpen(false)}
+                lang={lang}
+                preSelectedServiceId={preSelectedServiceId}
+                initialNotes={bookingNotes}
+                onBookingConfirmed={handleBookingConfirmed}
+              />
+            </Suspense>
+          </ModalErrorBoundary>
         )}
 
         {/* Team Sign In Security Modal for Clinic Portal */}
         {loginModalOpen && (
-          <Suspense fallback={<ToothLoader lang={lang} />}>
-            <ClinicPortalLoginModal
-              isOpen={loginModalOpen}
-              onClose={() => setLoginModalOpen(false)}
-              onLoginSuccess={handleLoginSuccess}
-              lang={lang}
-            />
-          </Suspense>
+          <ClinicPortalLoginModal
+            isOpen={loginModalOpen}
+            onClose={() => setLoginModalOpen(false)}
+            onLoginSuccess={handleLoginSuccess}
+            lang={lang}
+          />
         )}
 
         {/* Clinic Management & Schedule Command Console with Patient Cost & Billing */}
         {portalModalOpen && isTeamAuthenticated && (
-          <Suspense fallback={<ToothLoader lang={lang} />}>
-            <ClinicManagementPortal
-              isOpen={portalModalOpen && isTeamAuthenticated}
-              onClose={() => setPortalModalOpen(false)}
-              lang={lang}
-              appointments={appointments}
-              onUpdateStatus={handleUpdateStatus}
-              onUpdatePatientCost={handleUpdatePatientCost}
-              onRescheduleAppointment={handleRescheduleAppointment}
-              onUpdateAppointment={handleUpdateAppointment}
-              onAddAppointment={handleAddAppointment}
-              onDeleteAppointment={handleDeleteAppointment}
-              onLogout={handleLogout}
-              authToken={teamToken}
-              currentTeamEmail={currentTeamEmail}
-              cloudSyncStatus={cloudSyncStatus}
-              onLinkGoogleSync={handleLinkGoogleSync}
-            />
-          </Suspense>
+          <ModalErrorBoundary lang={lang} onReset={() => setPortalModalOpen(false)}>
+            <Suspense fallback={<ToothLoader lang={lang} />}>
+              <ClinicManagementPortal
+                isOpen={portalModalOpen && isTeamAuthenticated}
+                onClose={() => setPortalModalOpen(false)}
+                lang={lang}
+                appointments={appointments}
+                onUpdateStatus={handleUpdateStatus}
+                onUpdatePatientCost={handleUpdatePatientCost}
+                onRescheduleAppointment={handleRescheduleAppointment}
+                onUpdateAppointment={handleUpdateAppointment}
+                onAddAppointment={handleAddAppointment}
+                onDeleteAppointment={handleDeleteAppointment}
+                onLogout={handleLogout}
+                authToken={teamToken}
+                currentTeamEmail={currentTeamEmail}
+                cloudSyncStatus={cloudSyncStatus}
+                onLinkGoogleSync={handleLinkGoogleSync}
+              />
+            </Suspense>
+          </ModalErrorBoundary>
         )}
       </div>
     </MotionConfig>

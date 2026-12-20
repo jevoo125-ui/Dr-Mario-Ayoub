@@ -378,7 +378,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl max-h-[92dvh] overflow-y-auto bg-[#1C432C] border border-[#d4af37]/45 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.65)] my-auto"
+        className="relative w-full max-w-2xl max-h-[92dvh] overflow-y-auto bg-[#1a2d20] border border-[#d4af37]/45 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.65)] my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Ambient Gold Glow */}
@@ -390,7 +390,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         {/* Modal Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full bg-[#163623] hover:bg-[#235236] text-[#dce8df] hover:text-[#fae8b4] transition-colors"
+          className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full bg-[#142319] hover:bg-[#203828] text-[#dce8df] hover:text-[#fae8b4] transition-colors"
           aria-label="Close booking modal"
         >
           <X className="w-5 h-5" />
@@ -428,12 +428,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             <div className="flex items-center gap-2 mt-3.5">
               <div
                 className={`h-1.5 rounded-full flex-1 transition-all duration-300 ${
-                  step >= 1 ? 'bg-[#d4af37]' : 'bg-[#2B6442]'
+                  step >= 1 ? 'bg-[#d4af37]' : 'bg-[#2b4935]'
                 }`}
               />
               <div
                 className={`h-1.5 rounded-full flex-1 transition-all duration-300 ${
-                  step >= 2 ? 'bg-[#d4af37]' : 'bg-[#2B6442]'
+                  step >= 2 ? 'bg-[#d4af37]' : 'bg-[#2b4935]'
                 }`}
               />
             </div>
@@ -446,7 +446,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         {step === 1 && (
           <div className="space-y-4">
             {/* Required Notice */}
-            <div className="p-3 rounded-xl bg-[#163623] border border-[#d4af37]/35 flex items-start gap-2.5 text-xs text-[#e3eee5]">
+            <div className="p-3 rounded-xl bg-[#142319] border border-[#d4af37]/35 flex items-start gap-2.5 text-xs text-[#e3eee5]">
               <ShieldCheck className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
               <span>
                 {isAr
@@ -476,7 +476,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   setPatientName(e.target.value);
                   if (formErrors.name) setFormErrors({ ...formErrors, name: undefined });
                 }}
-                className={`w-full px-4 py-2.5 bg-[#163623] border rounded-xl text-sm text-[#f5f8f5] focus:outline-none transition-colors ${
+                className={`w-full px-4 py-2.5 bg-[#142319] border rounded-xl text-sm text-[#f5f8f5] focus:outline-none transition-colors ${
                   formErrors.name
                     ? 'border-red-400 bg-red-950/20'
                     : 'border-[#d4af37]/35 focus:border-[#d4af37]'
@@ -511,7 +511,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   setPatientPhone(e.target.value);
                   if (formErrors.phone) setFormErrors({ ...formErrors, phone: undefined });
                 }}
-                className={`w-full px-4 py-2.5 bg-[#163623] border rounded-xl text-sm text-[#f5f8f5] font-mono focus:outline-none transition-colors ${
+                className={`w-full px-4 py-2.5 bg-[#142319] border rounded-xl text-sm text-[#f5f8f5] font-mono focus:outline-none transition-colors ${
                   formErrors.phone
                     ? 'border-red-400 bg-red-950/20'
                     : 'border-[#d4af37]/35 focus:border-[#d4af37]'
@@ -533,7 +533,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <select
                 value={selectedServiceId}
                 onChange={(e) => setSelectedServiceId(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#163623] border border-[#d4af37]/35 rounded-xl text-xs sm:text-sm text-[#f5f8f5] focus:outline-none focus:border-[#d4af37]"
+                className="w-full px-3.5 py-2.5 bg-[#142319] border border-[#d4af37]/35 rounded-xl text-xs sm:text-sm text-[#f5f8f5] focus:outline-none focus:border-[#d4af37]"
               >
                 {CLINICAL_SERVICES.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -554,17 +554,17 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 placeholder="name@example.com"
                 value={patientEmail}
                 onChange={(e) => setPatientEmail(e.target.value)}
-                className="w-full px-3.5 py-2 bg-[#163623] border border-[#d4af37]/25 rounded-xl text-xs text-[#f5f8f5] focus:outline-none"
+                className="w-full px-3.5 py-2 bg-[#142319] border border-[#d4af37]/25 rounded-xl text-xs text-[#f5f8f5] focus:outline-none"
               />
             </div>
 
             {/* Navigation to Step 2 - Strictly guarded by validation */}
-            <div className="pt-3 border-t border-[#2B6442] flex justify-end">
+            <div className="pt-3 border-t border-[#2b4935] flex justify-end">
               <button
                 type="button"
                 onClick={handleProceedToStep2}
                 disabled={!patientName.trim() || !patientPhone.trim()}
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(212,175,55,0.3)] transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:shadow-[0_6px_20px_rgba(212,175,55,0.45)]"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(212,175,55,0.3)] transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:shadow-[0_6px_20px_rgba(212,175,55,0.45)]"
               >
                 <span>{isAr ? 'متابعة لاختيار اليوم' : 'Continue to Day & Schedule'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -606,8 +606,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     }}
                     className={`p-3 rounded-xl text-left transition-all duration-200 border flex items-center justify-between ${
                       isSelected
-                        ? 'bg-[#163623] border-[#d4af37] shadow-[0_0_12px_rgba(212,175,55,0.28)] text-[#f5f8f5]'
-                        : 'bg-[#235236] border-[#d4af37]/20 hover:border-[#d4af37]/45 text-[#dce8df]'
+                        ? 'bg-[#142319] border-[#d4af37] shadow-[0_0_12px_rgba(212,175,55,0.28)] text-[#f5f8f5]'
+                        : 'bg-[#203828] border-[#d4af37]/20 hover:border-[#d4af37]/45 text-[#dce8df]'
                     }`}
                   >
                     <div>
@@ -627,7 +627,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     </div>
 
                     {isSelected && (
-                      <div className="w-5 h-5 rounded-full bg-[#d4af37] flex items-center justify-center text-[#09180F] shrink-0">
+                      <div className="w-5 h-5 rounded-full bg-[#d4af37] flex items-center justify-center text-[#0a120c] shrink-0">
                         <Check className="w-3 h-3 stroke-[3]" />
                       </div>
                     )}
@@ -655,8 +655,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       onClick={() => setSelectedTimeSlot(slot)}
                       className={`py-1.5 px-2 rounded-lg text-xs font-mono tabular-nums border transition-all text-center ${
                         selectedTimeSlot === slot
-                          ? 'bg-[#163623] border-[#d4af37] text-[#fae8b4] font-bold shadow-[0_0_10px_rgba(212,175,55,0.2)]'
-                          : 'bg-[#235236] border-[#d4af37]/20 hover:border-[#d4af37]/45 text-[#dce8df]'
+                          ? 'bg-[#142319] border-[#d4af37] text-[#fae8b4] font-bold shadow-[0_0_10px_rgba(212,175,55,0.2)]'
+                          : 'bg-[#203828] border-[#d4af37]/20 hover:border-[#d4af37]/45 text-[#dce8df]'
                       }`}
                     >
                       {slot}
@@ -667,8 +667,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     onClick={() => setSelectedTimeSlot('During clinic hours')}
                     className={`col-span-3 sm:col-span-4 py-1.5 px-2.5 rounded-lg text-xs border transition-all text-center ${
                       selectedTimeSlot === 'During clinic hours'
-                        ? 'bg-[#163623] border-[#d4af37] text-[#fae8b4] font-bold'
-                        : 'bg-[#235236] border-[#d4af37]/20 hover:border-[#d4af37]/45 text-[#dce8df]'
+                        ? 'bg-[#142319] border-[#d4af37] text-[#fae8b4] font-bold'
+                        : 'bg-[#203828] border-[#d4af37]/20 hover:border-[#d4af37]/45 text-[#dce8df]'
                     }`}
                   >
                     {isAr ? 'أي وقت متاح' : 'Any slot'}
@@ -688,7 +688,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 min={new Date().toISOString().split('T')[0]}
                 value={selectedSpecificDate}
                 onChange={(e) => setSelectedSpecificDate(e.target.value)}
-                className="w-full px-3.5 py-2 bg-[#163623] border border-[#d4af37]/25 rounded-xl text-xs text-[#f5f8f5] focus:outline-none"
+                className="w-full px-3.5 py-2 bg-[#142319] border border-[#d4af37]/25 rounded-xl text-xs text-[#f5f8f5] focus:outline-none"
               />
             </div>
 
@@ -706,7 +706,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 }
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full px-3.5 py-1.5 bg-[#163623] border border-[#d4af37]/25 rounded-xl text-xs text-[#f5f8f5] focus:outline-none"
+                className="w-full px-3.5 py-1.5 bg-[#142319] border border-[#d4af37]/25 rounded-xl text-xs text-[#f5f8f5] focus:outline-none"
               />
             </div>
 
@@ -718,7 +718,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             )}
 
             {/* Buttons */}
-            <div className="flex items-center justify-between pt-3 border-t border-[#2B6442]">
+            <div className="flex items-center justify-between pt-3 border-t border-[#2b4935]">
               <button
                 type="button"
                 onClick={() => setStep(1)}
@@ -731,12 +731,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 type="button"
                 onClick={handleFinalSubmit}
                 disabled={isSaving}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] font-semibold text-xs tracking-wider uppercase flex items-center gap-2 hover:shadow-[0_4px_16px_rgba(212,175,55,0.3)] transition-all disabled:opacity-60"
+                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] font-semibold text-xs tracking-wider uppercase flex items-center gap-2 hover:shadow-[0_4px_16px_rgba(212,175,55,0.3)] transition-all disabled:opacity-60"
               >
                 {isSaving ? (
-                  <Loader2 className="w-4 h-4 text-[#09180F] animate-spin" />
+                  <Loader2 className="w-4 h-4 text-[#0a120c] animate-spin" />
                 ) : (
-                  <ShieldCheck className="w-4 h-4 text-[#09180F]" />
+                  <ShieldCheck className="w-4 h-4 text-[#0a120c]" />
                 )}
                 <span>
                   {isSaving
@@ -757,7 +757,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         {/* ============================================================ */}
         {step === 3 && confirmedAppointment && (
           <div className="space-y-4 text-center">
-            <div className="w-12 h-12 rounded-full bg-[#163623] border border-[#d4af37]/60 flex items-center justify-center mx-auto text-[#fae8b4] shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+            <div className="w-12 h-12 rounded-full bg-[#142319] border border-[#d4af37]/60 flex items-center justify-center mx-auto text-[#fae8b4] shadow-[0_0_20px_rgba(212,175,55,0.3)]">
               <CheckCircle2 className="w-7 h-7 text-[#d4af37]" />
             </div>
 
@@ -770,22 +770,22 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#163623] border border-[#d4af37]/35 text-left text-xs space-y-2">
-              <div className="flex justify-between border-b border-[#2B6442] pb-1.5">
+            <div className="p-3.5 rounded-2xl bg-[#142319] border border-[#d4af37]/35 text-left text-xs space-y-2">
+              <div className="flex justify-between border-b border-[#2b4935] pb-1.5">
                 <span className="text-[#d5e3d8]">{isAr ? 'المريض:' : 'Patient:'}</span>
                 <span className="font-semibold text-[#f5f8f5]">{confirmedAppointment.patientName}</span>
               </div>
-              <div className="flex justify-between border-b border-[#2B6442] pb-1.5">
+              <div className="flex justify-between border-b border-[#2b4935] pb-1.5">
                 <span className="text-[#d5e3d8]">{isAr ? 'الهاتف:' : 'Phone:'}</span>
                 <span className="font-mono text-[#fae8b4]">{confirmedAppointment.patientPhone}</span>
               </div>
-              <div className="flex justify-between border-b border-[#2B6442] pb-1.5">
+              <div className="flex justify-between border-b border-[#2b4935] pb-1.5">
                 <span className="text-[#d5e3d8]">{isAr ? 'العلاج المطلوب:' : 'Service:'}</span>
                 <span className="font-medium text-[#f5f8f5]">
                   {isAr ? confirmedAppointment.serviceNameAr : confirmedAppointment.serviceName}
                 </span>
               </div>
-              <div className="flex justify-between border-b border-[#2B6442] pb-1.5">
+              <div className="flex justify-between border-b border-[#2b4935] pb-1.5">
                 <span className="text-[#d5e3d8]">{isAr ? 'اليوم المفضل:' : 'Preferred Day:'}</span>
                 <span className="font-medium text-[#fae8b4]">
                   {confirmedAppointment.preferredDay || 'Any Day'}
@@ -800,7 +800,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </div>
             </div>
 
-            <div className="p-2.5 rounded-xl bg-[#163623] border border-[#2B6442] text-xs text-[#e3eee5]">
+            <div className="p-2.5 rounded-xl bg-[#142319] border border-[#2b4935] text-xs text-[#e3eee5]">
               {isAr
                 ? whatsAppSentAuto
                   ? 'تم حفظ موعدك تلقائياً في تقويم عيادة د. ماريو أيوب وفتح رسالة واتساب العيادة بالتفاصيل.'
@@ -824,7 +824,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
               <button
                 onClick={onClose}
-                className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#163623] text-[#e3eee5] hover:text-[#fae8b4] text-xs font-medium transition-colors"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#142319] text-[#e3eee5] hover:text-[#fae8b4] text-xs font-medium transition-colors"
               >
                 {isAr ? 'إغلاق' : 'Close'}
               </button>

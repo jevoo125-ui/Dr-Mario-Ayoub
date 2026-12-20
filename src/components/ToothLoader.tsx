@@ -38,7 +38,7 @@ export const ToothLoader: React.FC<ToothLoaderProps> = ({
   }, [messages.length]);
 
   const wrapperClass = fullScreen
-    ? 'fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#163623]/95 backdrop-blur-md p-6 text-center'
+    ? 'fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#142319]/95 backdrop-blur-md p-6 text-center'
     : compact
     ? 'w-full py-10 flex flex-col items-center justify-center text-center'
     : 'fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/80 backdrop-blur-md p-6 text-center';

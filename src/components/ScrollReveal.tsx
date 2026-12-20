@@ -52,7 +52,7 @@ export const GoldLineReveal: React.FC<GoldLineRevealProps> = ({
         delay,
         ease: SCROLL_MOTION.ease,
       }}
-      className={`h-px w-full bg-gradient-to-r from-[#d4af37]/60 via-[#fae8b4]/35 to-transparent ltr:origin-left rtl:origin-right ${className}`}
+      className={`h-px w-full bg-gradient-to-r from-[#b89326]/70 via-[#d4af37]/35 to-transparent ltr:origin-left rtl:origin-right ${className}`}
     />
   );
 };

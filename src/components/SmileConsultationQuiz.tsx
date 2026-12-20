@@ -85,10 +85,10 @@ export const SmileConsultationQuiz: React.FC<SmileConsultationQuizProps> = ({
   };
 
   return (
-    <section className="py-6 sm:py-8 md:py-10 bg-[#163623] relative overflow-hidden">
+    <section className="py-2.5 sm:py-4 bg-[#ede3d2] relative overflow-hidden">
       <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         <ScrollReveal>
-          <div className="rounded-2xl sm:rounded-3xl p-4 sm:p-7 bg-gradient-to-b from-[#235236] to-[#132F1E] border border-[#d4af37]/35 shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d4af37]/60 hover:shadow-[0_24px_55px_rgba(212,175,55,0.2)]">
+          <div className="rounded-2xl sm:rounded-3xl p-4 sm:p-7 bg-gradient-to-b from-[#1a2d20] to-[#142319] border border-[#d4af37]/45 shadow-[0_18px_45px_rgba(20,35,25,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d4af37]/70 hover:shadow-[0_22px_52px_rgba(212,175,55,0.22)]">
           {/* Header */}
           <div className="text-center max-w-xl mx-auto mb-3 sm:mb-5">
             <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-widest text-[#d4af37] font-semibold mb-1">
@@ -114,8 +114,8 @@ export const SmileConsultationQuiz: React.FC<SmileConsultationQuizProps> = ({
                   step === i
                     ? 'w-10 bg-[#d4af37]'
                     : step > i
-                    ? 'w-5 bg-[#367A51]'
-                    : 'w-5 bg-[#2B6442]'
+                    ? 'w-5 bg-[#365c43]'
+                    : 'w-5 bg-[#2b4935]'
                 }`}
               />
             ))}
@@ -134,8 +134,8 @@ export const SmileConsultationQuiz: React.FC<SmileConsultationQuizProps> = ({
                     onClick={() => setSelectedGoal(g.id)}
                     className={`min-w-0 last:odd:col-span-2 p-2.5 sm:p-4 rounded-xl text-left transition-all duration-200 border flex flex-col justify-between ${
                       selectedGoal === g.id
-                        ? 'bg-[#163623] border-[#d4af37] shadow-[0_0_15px_rgba(212,175,55,0.28)] text-[#f5f8f5]'
-                        : 'bg-[#1C432C] border-[#d4af37]/20 hover:border-[#d4af37]/45 text-[#dce8df]'
+                        ? 'bg-[#142319] border-[#d4af37] shadow-[0_0_15px_rgba(212,175,55,0.28)] text-[#f5f8f5]'
+                        : 'bg-[#1a2d20] border-[#d4af37]/20 hover:border-[#d4af37]/45 text-[#dce8df]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-1">
@@ -155,7 +155,7 @@ export const SmileConsultationQuiz: React.FC<SmileConsultationQuizProps> = ({
               <div className="flex justify-end pt-4">
                 <button
                   onClick={() => setStep(2)}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] font-semibold text-xs tracking-wider uppercase flex items-center gap-2 hover:shadow-[0_4px_16px_rgba(212,175,55,0.3)] transition-all"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] font-semibold text-xs tracking-wider uppercase flex items-center gap-2 hover:shadow-[0_4px_16px_rgba(212,175,55,0.3)] transition-all"
                 >
                   <span>{isAr ? 'التالي' : 'Continue'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -177,8 +177,8 @@ export const SmileConsultationQuiz: React.FC<SmileConsultationQuizProps> = ({
                     onClick={() => setSelectedTimeline(t.id)}
                     className={`w-full p-4 rounded-xl text-left transition-all duration-200 border flex items-center justify-between ${
                       selectedTimeline === t.id
-                        ? 'bg-[#163623] border-[#d4af37] shadow-[0_0_15px_rgba(212,175,55,0.28)] text-[#f5f8f5]'
-                        : 'bg-[#1C432C] border-[#d4af37]/20 hover:border-[#d4af37]/45 text-[#dce8df]'
+                        ? 'bg-[#142319] border-[#d4af37] shadow-[0_0_15px_rgba(212,175,55,0.28)] text-[#f5f8f5]'
+                        : 'bg-[#1a2d20] border-[#d4af37]/20 hover:border-[#d4af37]/45 text-[#dce8df]'
                     }`}
                   >
                     <span className="text-sm font-medium">{t.label}</span>
@@ -197,7 +197,7 @@ export const SmileConsultationQuiz: React.FC<SmileConsultationQuizProps> = ({
                 </button>
                 <button
                   onClick={() => setStep(3)}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] font-semibold text-xs tracking-wider uppercase flex items-center gap-2 hover:shadow-[0_4px_16px_rgba(212,175,55,0.3)] transition-all"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] font-semibold text-xs tracking-wider uppercase flex items-center gap-2 hover:shadow-[0_4px_16px_rgba(212,175,55,0.3)] transition-all"
                 >
                   <span>{isAr ? 'التالي' : 'Continue'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -219,8 +219,8 @@ export const SmileConsultationQuiz: React.FC<SmileConsultationQuizProps> = ({
                     onClick={() => setSelectedComfort(c.id)}
                     className={`w-full p-4 rounded-xl text-left transition-all duration-200 border flex items-center justify-between ${
                       selectedComfort === c.id
-                        ? 'bg-[#163623] border-[#d4af37] shadow-[0_0_15px_rgba(212,175,55,0.28)] text-[#f5f8f5]'
-                        : 'bg-[#1C432C] border-[#d4af37]/20 hover:border-[#d4af37]/45 text-[#dce8df]'
+                        ? 'bg-[#142319] border-[#d4af37] shadow-[0_0_15px_rgba(212,175,55,0.28)] text-[#f5f8f5]'
+                        : 'bg-[#1a2d20] border-[#d4af37]/20 hover:border-[#d4af37]/45 text-[#dce8df]'
                     }`}
                   >
                     <span className="text-sm font-medium">{c.label}</span>
@@ -239,7 +239,7 @@ export const SmileConsultationQuiz: React.FC<SmileConsultationQuizProps> = ({
                 </button>
                 <button
                   onClick={() => setStep(4)}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] font-semibold text-xs tracking-wider uppercase flex items-center gap-2 hover:shadow-[0_4px_16px_rgba(212,175,55,0.3)] transition-all"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] font-semibold text-xs tracking-wider uppercase flex items-center gap-2 hover:shadow-[0_4px_16px_rgba(212,175,55,0.3)] transition-all"
                 >
                   <span>{isAr ? 'عرض توصية د. ماريو' : 'See Dr. Mario’s Recommendation'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -251,7 +251,7 @@ export const SmileConsultationQuiz: React.FC<SmileConsultationQuizProps> = ({
           {/* Step 4: Personalized Recommendation */}
           {step === 4 && (
             <div className="space-y-6 text-center max-w-xl mx-auto">
-              <div className="w-12 h-12 rounded-full bg-[#163623] border border-[#d4af37]/45 flex items-center justify-center mx-auto text-[#fae8b4]">
+              <div className="w-12 h-12 rounded-full bg-[#142319] border border-[#d4af37]/45 flex items-center justify-center mx-auto text-[#fae8b4]">
                 <Sparkles className="w-6 h-6 text-[#d4af37]" />
               </div>
 
@@ -267,11 +267,11 @@ export const SmileConsultationQuiz: React.FC<SmileConsultationQuizProps> = ({
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#163623] border border-[#d4af37]/30 text-xs text-[#e3eee5] text-left space-y-2">
+              <div className="p-4 rounded-xl bg-[#142319] border border-[#d4af37]/30 text-xs text-[#e3eee5] text-left space-y-2">
                 <p className="leading-relaxed">
                   {isAr ? matchedService.descriptionAr : matchedService.description}
                 </p>
-                <div className="pt-2 border-t border-[#2B6442] flex flex-wrap items-center justify-between gap-2 text-[#fae8b4]">
+                <div className="pt-2 border-t border-[#2b4935] flex flex-wrap items-center justify-between gap-2 text-[#fae8b4]">
                   <span>{isAr ? 'المدة المتوقعة:' : 'Estimated Sessions:'} {isAr ? matchedService.durationAr : matchedService.duration}</span>
                   <span>{isAr ? 'الضمان:' : 'Guarantee:'} {isAr ? matchedService.guaranteeAr : matchedService.guarantee}</span>
                 </div>
@@ -280,15 +280,15 @@ export const SmileConsultationQuiz: React.FC<SmileConsultationQuizProps> = ({
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                 <button
                   onClick={handleFinish}
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#09180F] font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(212,175,55,0.3)] hover:scale-102 transition-all"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#fae8b4] via-[#d4af37] to-[#c59b27] text-[#0a120c] font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(212,175,55,0.3)] hover:scale-102 transition-all"
                 >
-                  <Calendar className="w-4 h-4 text-[#09180F]" />
+                  <Calendar className="w-4 h-4 text-[#0a120c]" />
                   <span>{isAr ? 'حجز موعد بناءً على هذا التقييم' : 'Book with This Recommendation'}</span>
                 </button>
 
                 <button
                   onClick={handleReset}
-                  className="w-full sm:w-auto px-4 py-3 rounded-xl bg-[#1C432C] border border-[#d4af37]/30 text-[#d5e3d8] hover:text-[#fae8b4] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full sm:w-auto px-4 py-3 rounded-xl bg-[#1a2d20] border border-[#d4af37]/30 text-[#d5e3d8] hover:text-[#fae8b4] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>{isAr ? 'إعادة التقييم' : 'Start Over'}</span>

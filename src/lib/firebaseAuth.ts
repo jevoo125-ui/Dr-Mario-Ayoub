@@ -4,6 +4,7 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   signInWithRedirect,
+  signInWithEmailAndPassword,
   getRedirectResult,
   signOut,
 } from 'firebase/auth';
@@ -13,6 +14,7 @@ export const firebaseApp = getApps().length ? getApp() : initializeApp(firebaseC
 export const firebaseAuth = getAuth(firebaseApp);
 
 export const PENDING_GOOGLE_REDIRECT_KEY = 'dr_mario_pending_google_redirect';
+export const AUTHORIZED_CLINIC_EMAILS = ['drmarioayoub@gmail.com', 'saqqaratoursllc@gmail.com'];
 
 export interface GoogleVerifyResult {
   idToken: string;
@@ -22,6 +24,11 @@ export interface GoogleVerifyResult {
 export type ClinicGoogleSignInOutcome =
   | { redirected: false; idToken: string; email: string }
   | { redirected: true };
+
+export function isAuthorizedClinicEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  return AUTHORIZED_CLINIC_EMAILS.includes(email.trim().toLowerCase());
+}
 
 /**
  * Triggers popup-based Google Sign-In first, falling back to redirect sign-in on
@@ -71,6 +78,45 @@ export async function signInWithClinicGoogle(
     }
 
     throw err;
+  }
+}
+
+/**
+ * Email & Password authentication backed by Firebase Authentication (works from any domain,
+ * including Vercel preview/production URLs without requiring Authorized Domains popup allowlisting).
+ */
+export async function signInWithClinicEmailPassword(
+  email: string,
+  password: string
+): Promise<{ idToken: string; email: string; emailVerified: boolean }> {
+  const credential = await signInWithEmailAndPassword(firebaseAuth, email.trim(), password);
+  const idToken = await credential.user.getIdToken(true);
+  const verifiedEmail = (credential.user.email || email).trim().toLowerCase();
+  return {
+    idToken,
+    email: verifiedEmail,
+    emailVerified: Boolean(credential.user.emailVerified),
+  };
+}
+
+export async function getActiveClinicFirebaseSession(): Promise<{
+  idToken: string;
+  email: string;
+  emailVerified: boolean;
+} | null> {
+  const user = firebaseAuth.currentUser;
+  if (!user || !user.email) return null;
+  const email = user.email.trim().toLowerCase();
+  if (!isAuthorizedClinicEmail(email)) return null;
+  try {
+    const idToken = await user.getIdToken();
+    return {
+      idToken,
+      email,
+      emailVerified: Boolean(user.emailVerified),
+    };
+  } catch {
+    return null;
   }
 }
 
